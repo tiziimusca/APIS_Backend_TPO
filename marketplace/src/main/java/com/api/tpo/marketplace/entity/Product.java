@@ -18,32 +18,32 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "productos")
-public class Producto {
+@Table(name = "products")
+public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long productId;
 
-    @Column(name = "nombreProducto", nullable = false, length = 100)
-    private String nombreProducto;
+    @Column(name = "productName", nullable = false, length = 100)
+    private String productName;
 
-    @Column(name = "descripcion", nullable = false, length = 255)
-    private String descripcion;
+    @Column(name = "description", nullable = false, length = 255)
+    private String description;
 
-    @Column(name = "categoria", nullable = false)
-    private String categoria;
+    @Column(name = "cathegory", nullable = false)
+    private String cathegory;
     
     @Column(name = "authorId", nullable = false)
     private Long authorId;
 
-    @Column(name = "fecha", nullable = false, length = 100)
-    private Date fecha;
+    @Column(name = "creationDate", nullable = false, length = 100)
+    private Date creationDate;
    
-    @Column(name = "tecnica", nullable = false, length = 50) //vendedor, comprador o admin
-    private String tecnica;
+    @Column(name = "technic", nullable = false, length = 50) //vendedor, comprador o admin
+    private String technic;
 
-    @Column(name = "estadoObra", nullable = false)
-    private Boolean estadoObra;
+    @Column(name = "pictureSate", nullable = false)
+    private Boolean pictureSate;
 
 }

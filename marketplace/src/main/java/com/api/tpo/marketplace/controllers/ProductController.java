@@ -6,8 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.api.tpo.marketplace.entity.Producto;
-import com.api.tpo.marketplace.service.Interfaces.ProductoService;
+import com.api.tpo.marketplace.entity.Product;
+import com.api.tpo.marketplace.service.Interfaces.ProductService;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,35 +17,35 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
-@RequestMapping("/productos")
-public class ProductoController {
+@RequestMapping("/products")
+public class ProductController {
 
     @Autowired
-    private ProductoService productoService;
+    private ProductService productService;
 
     @PostMapping("/create")
-    public Producto createProducto(@RequestBody Producto producto) {
-        return productoService.createProducto(producto);
+    public Product createProduct(@RequestBody Product producto) {
+        return productService.createProduct(producto);
     }
 
     @GetMapping("/{id}")
-    public Producto getProductoById(@PathVariable Long id) {
-        return productoService.getProductoById(id);
+    public Product getProductById(@PathVariable Long id) {
+        return productService.getProductById(id);
     }
 
     @GetMapping
-    public List<Producto> getAllProductos() {
-        return productoService.getAllProductos();
+    public List<Product> getAllProducts() {
+        return productService.getAllProducts();
     }
 
     @PutMapping("/{id}")
-    public Producto updateUser(@PathVariable Long id, @RequestBody Producto producto) {
-        return productoService.updateProducto(id, producto);
+    public Product updateProduct(@PathVariable Long id, @RequestBody Product producto) {
+        return productService.updateProduct(id, producto);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteProducto (@PathVariable Long id) {
-        productoService.deleteProducto(id);
+    public void deleteProduct (@PathVariable Long id) {
+        productService.deleteProduct(id);
     }
 
 }

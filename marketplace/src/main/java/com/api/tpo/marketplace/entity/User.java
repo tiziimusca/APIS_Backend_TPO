@@ -25,14 +25,14 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long userId;
 
-    @Column(name = "nombre", nullable = false, length = 100)
-    private String nombre;
+    @Column(name = "name", nullable = false, length = 100)
+    private String name;
 
-    @Column(name = "apellido", nullable = false, length = 100)
-    private String apellido;
+    @Column(name = "surname", nullable = false, length = 100)
+    private String surname;
 
-    @Column(name = "fotoPerfil",nullable = false, length = 255)
-    private String fotoPerfil;
+    @Column(name = "prophilePhoto",nullable = false, length = 255)
+    private String prophilePhoto;
 
     @Column(name = "email", nullable = false, length = 100, unique = true)
     private String email;
@@ -41,14 +41,14 @@ public class User {
     private String password;
 
 
-    @Column(name = "fechaNacimiento", nullable = false, length = 100)
-    private Date fechaNacimiento;
+    @Column(name = "birthdate", nullable = false, length = 100)
+    private Date birthdate;
 
    
-    @Column(name = "tipoUsuaio", nullable = false, length = 50) //vendedor, comprador o admin
-    private String tipoUsuario;
+    @Column(name = "userType", nullable = false, length = 50) //vendedor, comprador o admin
+    private String userType;
 
-    @Column(name = "verificado", nullable = false)
-    private Boolean verificado;
+    @Column(name = "verification", nullable = false)
+    private Boolean verification;
 
 }
