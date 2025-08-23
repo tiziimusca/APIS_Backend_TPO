@@ -1,4 +1,4 @@
-package com.api.tpo.marketplace.service;
+package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.api.tpo.marketplace.entity.Author;
 import com.api.tpo.marketplace.repository.AuthorRepository;
+import com.api.tpo.marketplace.service.Interfaces.AuthorService;
 
 @Service
 public class AuthorServiceImpl implements AuthorService {

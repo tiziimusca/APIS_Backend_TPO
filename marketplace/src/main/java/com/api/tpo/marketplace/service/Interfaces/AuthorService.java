@@ -1,4 +1,4 @@
-package com.api.tpo.marketplace.service;
+package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
