@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,15 +20,16 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "Comment")
+@Table(name = "comments")
 
 public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long commentId;
 
-    @Column(name = "publicationId", nullable = false, length = 100)
-    private Long publicationId;
+    @ManyToOne
+    @JoinColumn(name = "publication_id", nullable = false)
+    private Publication publication;
 
     @Column(name = "description", nullable = false, length = 255)
     private String description;
@@ -34,7 +37,8 @@ public class Comment {
     @Column(name = "commentDate", nullable = false)
     private Date commentDate;
     
-    @Column(name = "userId", nullable = false)
-    private Long userId;
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
 }

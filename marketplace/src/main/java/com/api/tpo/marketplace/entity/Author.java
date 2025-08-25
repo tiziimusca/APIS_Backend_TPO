@@ -1,12 +1,14 @@
 package com.api.tpo.marketplace.entity;
 
 import java.sql.Date;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -45,5 +47,8 @@ public class Author {
 
     @Column(name = "birth_place", length = 100)
     private String birthPlace;
+
+    @OneToMany(mappedBy = "author")
+    private List<Product> products;
 
 }

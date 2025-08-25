@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -17,7 +19,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "PurchaseDetails")
+@Table(name = "purchaseDetails")
 
 public class PurchaseDetail {
 
@@ -25,16 +27,20 @@ public class PurchaseDetail {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long purchaseDetailId;
 
-    @Column(name = "purchaseId", nullable = false, length = 100)
-    private Long purchaseId;
+    @ManyToOne
+    @JoinColumn(name = "purchase_id", nullable = false)
+    private Purchase purchase;
 
-    @Column(name = "publicationId", nullable = false, length = 255)
-    private Long publicationId;
+    @ManyToOne
+    @JoinColumn(name = "publication_id", nullable = false)
+    private Publication publication;
 
     @Column(name = "amount", nullable = false)
     private int amount;
 
     @Column(name = "unitPrice", nullable = false)
     private double unitPrice;
+
+
 
 }
