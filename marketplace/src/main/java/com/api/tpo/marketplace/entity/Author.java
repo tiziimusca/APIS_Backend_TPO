@@ -42,10 +42,10 @@ public class Author {
     @Column(name = "death_date")
     private Date deathDate;
 
-    @Column(name = "nationality", length = 50)
+    @Column(name = "nationality", nullable = false, length = 50)
     private String nationality;
 
-    @Column(name = "birth_place", length = 100)
+    @Column(name = "birth_place", nullable = false, length = 100)
     private String birthPlace;
 
     @OneToMany(mappedBy = "author")

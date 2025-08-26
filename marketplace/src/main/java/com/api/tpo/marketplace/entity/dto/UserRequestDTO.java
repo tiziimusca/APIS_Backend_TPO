@@ -16,7 +16,7 @@ public class UserRequestDTO {
     private String prophilePhoto;
     private String email;
     private String password;
-    private Date birthdate;
+    private Date birthDate;
     private String userType;
     private Boolean verification;
 }

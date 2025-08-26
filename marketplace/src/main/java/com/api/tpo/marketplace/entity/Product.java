@@ -37,19 +37,19 @@ public class Product {
 
     @Column(name = "cathegory", nullable = false)
     private String cathegory;
-    
+
     @ManyToOne
     @JoinColumn(name = "author_id", nullable = false)
     private Author author;
 
     @Column(name = "creationDate", nullable = false, length = 100)
     private Date creationDate;
-   
-    @Column(name = "technic", nullable = false, length = 50) //vendedor, comprador o admin
+
+    @Column(name = "technic", length = 50)
     private String technic;
 
-    @Column(name = "pictureSate", nullable = false)
-    private Boolean pictureSate;
+    @Column(name = "pictureState", nullable = false, length = 100)
+    private Boolean pictureState;
 
     @OneToMany(mappedBy = "product")
     private List<Inventory> inventories;

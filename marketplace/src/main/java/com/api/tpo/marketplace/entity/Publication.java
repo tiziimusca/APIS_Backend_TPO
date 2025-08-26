@@ -17,7 +17,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-
 @Entity
 @Getter
 @Setter
@@ -39,14 +38,14 @@ public class Publication {
 
     @Column(name = "state", nullable = false)
     private boolean state;
-    
-    @Column(name = "discount", nullable = false)
+
+    @Column(name = "discount")
     private int discount;
 
     @Column(name = "publicationDate", nullable = false, length = 100)
     private Date publicationDate;
-   
-    @Column(name = "publicationType", nullable = false, length = 50) 
+
+    @Column(name = "publicationType", nullable = false, length = 50)
     private String publicationType;
 
     @OneToMany(mappedBy = "publication")

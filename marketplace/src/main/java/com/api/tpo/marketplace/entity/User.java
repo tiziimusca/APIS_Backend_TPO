@@ -33,21 +33,19 @@ public class User {
     @Column(name = "surname", nullable = false, length = 100)
     private String surname;
 
-    @Column(name = "prophilePhoto", nullable = false, length = 255)
+    @Column(name = "prophilePhoto", length = 255)
     private String prophilePhoto;
 
     @Column(name = "email", nullable = false, length = 100, unique = true)
     private String email;
-    
+
     @Column(name = "password", nullable = false, length = 100)
     private String password;
 
+    @Column(name = "birthDate", nullable = false, length = 100)
+    private Date birthDate;
 
-    @Column(name = "birthdate", nullable = false, length = 100)
-    private Date birthdate;
-
-   
-    @Column(name = "userType", nullable = false, length = 50) //vendedor, comprador o admin
+    @Column(name = "userType", nullable = false, length = 50) // user, admin, critico CAMBIAR A "ROLE"
     private String userType;
 
     @Column(name = "verification", nullable = false)
