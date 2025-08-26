@@ -2,16 +2,18 @@ package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
-import com.api.tpo.marketplace.entity.Author;
+import com.api.tpo.marketplace.entity.dto.AuthorRequestDTO;
+import com.api.tpo.marketplace.entity.dto.AuthorResponseDTO;
 
 public interface AuthorService {
-    Author createAuthor(Author author);
+    AuthorResponseDTO createAuthor(AuthorRequestDTO dto);
 
-    Author getAuthorById(Long id);
+    AuthorResponseDTO getAuthorById(Long id);
 
-    List<Author> getAllAuthors();
+    List<AuthorResponseDTO> getAllAuthors();
 
-    Author updateAuthor(Long id, Author author);
+    AuthorResponseDTO updateAuthor(Long id, AuthorRequestDTO dto);
 
     void deleteAuthor(Long id);
+
 }

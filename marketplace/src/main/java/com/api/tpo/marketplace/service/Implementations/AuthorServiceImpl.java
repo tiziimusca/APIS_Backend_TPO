@@ -9,34 +9,73 @@ import com.api.tpo.marketplace.entity.Author;
 import com.api.tpo.marketplace.repository.AuthorRepository;
 import com.api.tpo.marketplace.service.Interfaces.AuthorService;
 
+import lombok.RequiredArgsConstructor;
+
+import com.api.tpo.marketplace.entity.Product;
+import com.api.tpo.marketplace.entity.dto.AuthorRequestDTO;
+import com.api.tpo.marketplace.entity.dto.AuthorResponseDTO;
+import com.api.tpo.marketplace.repository.ProductRepository;
+
 @Service
+@RequiredArgsConstructor
 public class AuthorServiceImpl implements AuthorService {
 
-    @Autowired
-    private AuthorRepository authorRepository;
+    private final AuthorRepository authorRepository;
+    private final ProductRepository productRepository;
 
     @Override
-    public Author createAuthor(Author author) {
-        return authorRepository.save(author);
-    }
+    public AuthorResponseDTO createAuthor(AuthorRequestDTO dto) {
+        Author author = new Author();
+        author.setName(dto.getName());
+        author.setSurname(dto.getSurname());
+        author.setBio(dto.getBio());
+        author.setBirthDate(dto.getBirthDate());
+        author.setDeathDate(dto.getDeathDate());
+        author.setNationality(dto.getNationality());
+        author.setBirthPlace(dto.getBirthPlace());
 
-    @Override
-    public Author getAuthorById(Long id) {
-        return authorRepository.findById(id).orElse(null);
-    }
-
-    @Override
-    public List<Author> getAllAuthors() {
-        return authorRepository.findAll();
-    }
-
-    @Override
-    public Author updateAuthor(Long id, Author author) {
-        if (authorRepository.existsById(id)) {
-            author.setId(id);
-            return authorRepository.save(author);
+        // Relacionar productos existentes
+        if (dto.getProductIds() != null && !dto.getProductIds().isEmpty()) {
+            List<Product> products = productRepository.findAllById(dto.getProductIds());
+            author.setProducts(products);
         }
-        return null;
+
+        Author saved = authorRepository.save(author);
+        return mapToResponse(saved);
+    }
+
+    @Override
+    public AuthorResponseDTO getAuthorById(Long id) {
+        Author author = authorRepository.findById(id).orElse(null);
+        return author != null ? mapToResponse(author) : null;
+    }
+
+    @Override
+    public List<AuthorResponseDTO> getAllAuthors() {
+        return authorRepository.findAll().stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public AuthorResponseDTO updateAuthor(Long id, AuthorRequestDTO dto) {
+        return authorRepository.findById(id).map(existing -> {
+            existing.setName(dto.getName());
+            existing.setSurname(dto.getSurname());
+            existing.setBio(dto.getBio());
+            existing.setBirthDate(dto.getBirthDate());
+            existing.setDeathDate(dto.getDeathDate());
+            existing.setNationality(dto.getNationality());
+            existing.setBirthPlace(dto.getBirthPlace());
+
+            if (dto.getProductIds() != null) {
+                List<Product> products = productRepository.findAllById(dto.getProductIds());
+                existing.setProducts(products);
+            }
+
+            Author updated = authorRepository.save(existing);
+            return mapToResponse(updated);
+        }).orElse(null);
     }
 
     @Override
@@ -46,4 +85,21 @@ public class AuthorServiceImpl implements AuthorService {
         }
     }
 
+    // 🔑 Mapper: Entity → ResponseDTO
+    private AuthorResponseDTO mapToResponse(Author author) {
+        AuthorResponseDTO dto = new AuthorResponseDTO();
+        dto.setId(author.getId());
+        dto.setName(author.getName());
+        dto.setSurname(author.getSurname());
+        dto.setNationality(author.getNationality());
+        dto.setBirthPlace(author.getBirthPlace());
+
+        if (author.getProducts() != null) {
+            List<String> productNames = author.getProducts().stream()
+                    .map(Product::getProductName)
+                    .toList();
+            dto.setProductNames(productNames);
+        }
+        return dto;
+    }
 }

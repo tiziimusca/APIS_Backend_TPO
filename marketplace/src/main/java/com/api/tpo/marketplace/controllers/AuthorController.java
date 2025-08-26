@@ -3,11 +3,17 @@ package com.api.tpo.marketplace.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.api.tpo.marketplace.entity.Author;
+import com.api.tpo.marketplace.entity.dto.AuthorRequestDTO;
+import com.api.tpo.marketplace.entity.dto.AuthorResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.AuthorService;
+
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,34 +24,45 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping("/authors")
+@RequiredArgsConstructor
 public class AuthorController {
 
-    @Autowired
-    private AuthorService authorService;
+    private final AuthorService authorService;
 
-    @PostMapping("/create")
-    public Author createAuthor(@RequestBody Author author) {
-        return authorService.createAuthor(author);
+    @PostMapping
+    public ResponseEntity<AuthorResponseDTO> createAuthor(@RequestBody AuthorRequestDTO dto) {
+        AuthorResponseDTO created = authorService.createAuthor(dto);
+        return ResponseEntity.ok(created);
     }
 
     @GetMapping("/{id}")
-    public Author getAuthorById(@PathVariable Long id) {
-        return authorService.getAuthorById(id);
+    public ResponseEntity<AuthorResponseDTO> getAuthorById(@PathVariable Long id) {
+        AuthorResponseDTO dto = authorService.getAuthorById(id);
+        if (dto != null) {
+            return ResponseEntity.ok(dto);
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @GetMapping
-    public List<Author> getAllAuthors() {
-        return authorService.getAllAuthors();
+    public ResponseEntity<List<AuthorResponseDTO>> getAllAuthors() {
+        return ResponseEntity.ok(authorService.getAllAuthors());
     }
 
     @PutMapping("/{id}")
-    public Author updateAuthor(@PathVariable Long id, @RequestBody Author author) {
-        return authorService.updateAuthor(id, author);
+    public ResponseEntity<AuthorResponseDTO> updateAuthor(
+            @PathVariable Long id,
+            @RequestBody AuthorRequestDTO dto) {
+        AuthorResponseDTO updated = authorService.updateAuthor(id, dto);
+        if (updated != null) {
+            return ResponseEntity.ok(updated);
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @DeleteMapping("/{id}")
-    public void deleteAuthor(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteAuthor(@PathVariable Long id) {
         authorService.deleteAuthor(id);
+        return ResponseEntity.noContent().build();
     }
-
 }

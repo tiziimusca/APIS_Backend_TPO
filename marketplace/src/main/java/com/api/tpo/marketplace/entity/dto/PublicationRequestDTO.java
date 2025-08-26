@@ -1,0 +1,20 @@
+package com.api.tpo.marketplace.entity.dto;
+
+import java.sql.Date;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class PublicationRequestDTO {
+    private Long productId;
+    private double price;
+    private boolean state;
+    private int discount;
+    private Date publicationDate;
+    private String publicationType;
+}
