@@ -1,0 +1,21 @@
+package com.api.tpo.marketplace.entity.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.util.Date;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class VerificationRequestDTO {
+    private Long productId;    
+    private Long criticId;      
+    private String status;
+    private Date verificationDate;
+    private String description;
+}
+

@@ -2,16 +2,17 @@ package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
-import com.api.tpo.marketplace.entity.Product;
+import com.api.tpo.marketplace.entity.dto.ProductRequestDTO;
+import com.api.tpo.marketplace.entity.dto.ProductResponseDTO;
 
 public interface ProductService {
-    Product createProduct(Product product);
+    ProductResponseDTO createProduct(ProductRequestDTO product);
 
-    Product getProductById(Long id);
+    ProductResponseDTO getProductById(Long id);
 
-    List<Product> getAllProducts();
+    List<ProductResponseDTO> getAllProducts();
 
-    Product updateProduct(Long id, Product product);
+    ProductResponseDTO updateProduct(Long id, ProductRequestDTO product);
 
     void deleteProduct(Long id);
 }

@@ -3,11 +3,15 @@ package com.api.tpo.marketplace.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.api.tpo.marketplace.entity.Product;
+import com.api.tpo.marketplace.entity.dto.ProductRequestDTO;
+import com.api.tpo.marketplace.entity.dto.ProductResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.ProductService;
+
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,34 +22,45 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping("/products")
+@RequiredArgsConstructor
 public class ProductController {
 
     @Autowired
-    private ProductService productService;
+    private final ProductService productService;
 
-    @PostMapping("/create")
-    public Product createProduct(@RequestBody Product producto) {
-        return productService.createProduct(producto);
+    @PostMapping
+    public ResponseEntity <ProductResponseDTO> createProduct(@RequestBody ProductRequestDTO dto) {
+        ProductResponseDTO producto = productService.createProduct(dto);
+        return ResponseEntity.ok(producto);
     }
 
     @GetMapping("/{id}")
-    public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id);
+    public ResponseEntity<ProductResponseDTO> getProductById(@PathVariable Long id) {
+        ProductResponseDTO dto = productService.getProductById(id);
+        if (dto != null) {
+            return ResponseEntity.ok(dto);
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @GetMapping
-    public List<Product> getAllProducts() {
-        return productService.getAllProducts();
+    public ResponseEntity<List<ProductResponseDTO>> getAllProducts() {
+        return ResponseEntity.ok(productService.getAllProducts());
     }
 
     @PutMapping("/{id}")
-    public Product updateProduct(@PathVariable Long id, @RequestBody Product producto) {
-        return productService.updateProduct(id, producto);
+    public ResponseEntity<ProductResponseDTO> updateProduct(@PathVariable Long id, @RequestBody ProductRequestDTO producto) {
+        ProductResponseDTO updated = productService.updateProduct(id, producto);
+        if (updated != null) {
+            return ResponseEntity.ok(updated);
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @DeleteMapping("/{id}")
-    public void deleteProduct (@PathVariable Long id) {
+    public ResponseEntity<Void> deleteProduct (@PathVariable Long id) {
         productService.deleteProduct(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
