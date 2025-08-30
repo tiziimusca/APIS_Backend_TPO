@@ -19,6 +19,6 @@ public class ProductRequestDTO {
     private Long authorId; // relación con Author
     private Date creationDate;
     private String technic;
-    private Boolean pictureState;
+    private String pictureState;
     private List<Long> imageIds;
 }

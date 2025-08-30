@@ -20,6 +20,6 @@ public class ProductResponseDTO {
     private String authorName; // en lugar de todo el Author
     private Date creationDate;
     private String technic;
-    private Boolean pictureState;
+    private String pictureState;
     private List<String> imageUrls;
 }

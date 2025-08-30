@@ -33,7 +33,7 @@ public class ProductServiceImpl implements ProductService {
         product.setAuthor(author);
         product.setCreationDate(dto.getCreationDate());
         product.setTechnic(dto.getTechnic());
-        product.setPictureState(dto.getPictureState());
+        product.setPictureState("pending");
         return mapToResponse(productRepository.save(product));
     }
 
