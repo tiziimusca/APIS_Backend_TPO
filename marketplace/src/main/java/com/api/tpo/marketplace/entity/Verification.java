@@ -1,5 +1,6 @@
 package com.api.tpo.marketplace.entity;
-import java.sql.Date;
+import java.time.LocalDate;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -37,7 +38,7 @@ public class Verification {
     private String status;
 
     @Column(name = "verification_date", nullable = false)
-    private Date verificationDate;
+    private LocalDate verificationDate;
 
     @Column(name = "description", length = 255)
     private String description;

@@ -36,7 +36,7 @@ public class VerificationServiceImpl implements VerificationService {
         Product product = productRepository.findById(dto.getProductId()).orElse(null);
         verification.setProduct(product);
         verification.setStatus(dto.getStatus());
-        verification.setVerificationDate((Date) dto.getVerificationDate());
+        verification.setVerificationDate( dto.getVerificationDate());
         verification.setDescription(dto.getDescription());
         Verification saved = verificationRepository.save(verification);
         return mapToResponse(saved);
@@ -76,7 +76,7 @@ public class VerificationServiceImpl implements VerificationService {
         Product product = productRepository.findById(dto.getProductId()).orElse(null);
         existingVerification.setProduct(product);
         existingVerification.setStatus(dto.getStatus());
-        existingVerification.setVerificationDate((Date) dto.getVerificationDate());
+        existingVerification.setVerificationDate(dto.getVerificationDate());
         existingVerification.setDescription(dto.getDescription());
         Verification updated = verificationRepository.save(existingVerification);
         return mapToResponse(updated);

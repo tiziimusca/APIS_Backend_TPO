@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -15,7 +15,7 @@ public class VerificationRequestDTO {
     private Long productId;    
     private Long criticId;      
     private String status;
-    private Date verificationDate;
+    private LocalDate verificationDate;
     private String description;
 }
 

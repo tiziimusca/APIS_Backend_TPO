@@ -1,6 +1,6 @@
 package com.api.tpo.marketplace.entity.dto;
 
-import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import lombok.AllArgsConstructor;
@@ -18,7 +18,7 @@ public class ProductResponseDTO {
     private String description;
     private String cathegory;
     private String authorName; // en lugar de todo el Author
-    private Date creationDate;
+    private LocalDate creationDate;
     private String technic;
     private String pictureState;
     private List<String> imageUrls;

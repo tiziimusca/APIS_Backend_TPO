@@ -1,6 +1,6 @@
 package com.api.tpo.marketplace.entity;
 
-import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
@@ -45,7 +45,7 @@ public class Product {
     private Author author;
 
     @Column(name = "creationDate", nullable = false, length = 100)
-    private Date creationDate;
+    private LocalDate creationDate;
 
     @Column(name = "technic", length = 50)
     private String technic;
