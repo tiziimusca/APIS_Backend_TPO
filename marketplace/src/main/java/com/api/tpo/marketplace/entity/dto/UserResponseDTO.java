@@ -1,5 +1,7 @@
 package com.api.tpo.marketplace.entity.dto;
 
+import java.time.LocalDate;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,7 +15,9 @@ public class UserResponseDTO {
     private Long userId;
     private String name;
     private String surname;
+    private String prophilePhoto;
     private String email;
+    private LocalDate birthDate;
     private String userType;
     private Boolean verification;
 }

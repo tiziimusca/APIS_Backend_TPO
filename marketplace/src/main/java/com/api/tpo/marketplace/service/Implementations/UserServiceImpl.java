@@ -4,39 +4,65 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 
 import com.api.tpo.marketplace.entity.User;
+import com.api.tpo.marketplace.entity.dto.UserRequestDTO;
+import com.api.tpo.marketplace.entity.dto.UserResponseDTO;
 import com.api.tpo.marketplace.repository.UserRepository;
 import com.api.tpo.marketplace.service.Interfaces.UserService;
 
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
     @Override
-    public User createUser(User user) {
-        return userRepository.save(user);
+    public UserResponseDTO createUser(UserRequestDTO dto) {
+        User user = new User();
+        user.setName(dto.getName());
+        user.setSurname(dto.getSurname());
+        user.setProphilePhoto(dto.getProphilePhoto());
+        user.setEmail(dto.getEmail());
+        user.setPassword(dto.getPassword()); // encriptar con BCrypt
+        user.setBirthDate(dto.getBirthDate());
+        user.setUserType(dto.getUserType());
+        user.setVerification(dto.getVerification());
+
+        User saved = userRepository.save(user);
+        return mapToResponse(saved);
     }
 
     @Override
-    public User getUserById(Long id) {
-        return userRepository.findById(id).orElse(null);
+    public UserResponseDTO getUserById(Long id) {
+        return userRepository.findById(id)
+                .map(this::mapToResponse)
+                .orElse(null);
     }
 
     @Override
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
+    public List<UserResponseDTO> getAllUsers() {
+        return userRepository.findAll().stream()
+                .map(this::mapToResponse)
+                .toList();
     }
 
     @Override
-    public User updateUser(Long id, User user) {
-        if (userRepository.existsById(id)) {
-            user.setUserId(id);
-            return userRepository.save(user);
-        }
-        return null;
+    public UserResponseDTO updateUser(Long id, UserRequestDTO dto) {
+        return userRepository.findById(id).map(existing -> {
+            existing.setName(dto.getName());
+            existing.setSurname(dto.getSurname());
+            existing.setProphilePhoto(dto.getProphilePhoto());
+            existing.setEmail(dto.getEmail());
+            existing.setPassword(dto.getPassword()); // encriptar
+            existing.setBirthDate(dto.getBirthDate());
+            existing.setUserType(dto.getUserType());
+            existing.setVerification(dto.getVerification());
+
+            User updated = userRepository.save(existing);
+            return mapToResponse(updated);
+        }).orElse(null);
     }
 
     @Override
@@ -46,4 +72,17 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    // 🔑 Mapper: Entity → ResponseDTO
+    private UserResponseDTO mapToResponse(User user) {
+        UserResponseDTO dto = new UserResponseDTO();
+        dto.setUserId(user.getUserId());
+        dto.setName(user.getName());
+        dto.setSurname(user.getSurname());
+        dto.setProphilePhoto(user.getProphilePhoto());
+        dto.setEmail(user.getEmail());
+        dto.setBirthDate(user.getBirthDate());
+        dto.setUserType(user.getUserType());
+        dto.setVerification(user.getVerification());
+        return dto;
+    }
 }

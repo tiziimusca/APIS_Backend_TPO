@@ -1,6 +1,6 @@
 package com.api.tpo.marketplace.entity;
 
-import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.persistence.Column;
@@ -42,8 +42,8 @@ public class User {
     @Column(name = "password", nullable = false, length = 100)
     private String password;
 
-    @Column(name = "birthDate", nullable = false, length = 100)
-    private Date birthDate;
+    @Column(name = "birth_date", nullable = false)
+    private LocalDate birthDate;
 
     @Column(name = "userType", nullable = false, length = 50) // user, admin, critico CAMBIAR A "ROLE"
     private String userType;

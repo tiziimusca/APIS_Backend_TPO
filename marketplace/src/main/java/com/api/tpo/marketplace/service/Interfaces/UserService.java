@@ -3,15 +3,17 @@ package com.api.tpo.marketplace.service.Interfaces;
 import java.util.List;
 
 import com.api.tpo.marketplace.entity.User;
+import com.api.tpo.marketplace.entity.dto.UserRequestDTO;
+import com.api.tpo.marketplace.entity.dto.UserResponseDTO;
 
 public interface UserService {
-    User createUser(User user);
+    UserResponseDTO createUser(UserRequestDTO dto);
 
-    User getUserById(Long id);
+    UserResponseDTO getUserById(Long id);
 
-    List<User> getAllUsers();
+    List<UserResponseDTO> getAllUsers();
 
-    User updateUser(Long id, User user);
+    UserResponseDTO updateUser(Long id, UserRequestDTO dto);
 
     void deleteUser(Long id);
 }
