@@ -23,7 +23,7 @@ public class ImageController {
     @Autowired
     private ImageService imageService;
 
-    @PostMapping("/create")
+    @PostMapping("/")
     public Image createImage(@RequestBody Image image) {
         return imageService.createImage(image);
     }

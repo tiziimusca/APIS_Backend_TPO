@@ -25,7 +25,7 @@ public class PublicationController {
     @Autowired
     private PublicationService publicationService;
 
-    @PostMapping("/create")
+    @PostMapping("/")
     public ResponseEntity<PublicationResponseDTO> createPublication(@RequestBody PublicationRequestDTO dto) {
         PublicationResponseDTO created = publicationService.createPublication(dto);
         return ResponseEntity.ok(created); 

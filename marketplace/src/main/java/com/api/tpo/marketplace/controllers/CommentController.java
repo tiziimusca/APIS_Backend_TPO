@@ -27,7 +27,7 @@ public class CommentController {
     @Autowired
     private CommentService commentService;
 
-    @PostMapping("/create")
+    @PostMapping("/")
     public ResponseEntity<CommentResponseDTO> createComment(@RequestBody CommentRequestDTO dto) {
         CommentResponseDTO created = commentService.createComment(dto);
         return ResponseEntity.ok(created);

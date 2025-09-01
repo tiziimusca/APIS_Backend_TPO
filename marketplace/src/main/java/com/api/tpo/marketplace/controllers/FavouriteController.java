@@ -25,7 +25,7 @@ public class FavouriteController {
     @Autowired
     private FavouriteService favouriteService;
 
-    @PostMapping("/create")
+    @PostMapping("/")
     public ResponseEntity<FavouriteResponseDTO> createImage(@RequestBody FavouriteRequestDTO dto) {
         FavouriteResponseDTO created = favouriteService.createFavourite(dto);
         return ResponseEntity.ok(created);

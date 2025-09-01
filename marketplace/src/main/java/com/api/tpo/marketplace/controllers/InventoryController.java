@@ -25,10 +25,9 @@ public class InventoryController {
     @Autowired
     private InventoryService inventoryService;
 
-    @PostMapping("/create")
-    public ResponseEntity<InventoryResponseDTO> createInventory(@RequestBody InventoryRequestDTO dto) {
-        InventoryResponseDTO created = inventoryService.createInventory(dto);
-        return ResponseEntity.ok(created); 
+    @PostMapping("/")
+    public Inventory createInventory(@RequestBody Inventory inventory) {
+        return inventoryService.createInventory(inventory);
     }
 
     @GetMapping("/{id}")
