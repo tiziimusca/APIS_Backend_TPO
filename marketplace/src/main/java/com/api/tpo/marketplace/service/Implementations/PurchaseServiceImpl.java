@@ -2,45 +2,99 @@ package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.api.tpo.marketplace.entity.Purchase;
+import com.api.tpo.marketplace.entity.PurchaseDetail;
+import com.api.tpo.marketplace.entity.User;
+import com.api.tpo.marketplace.entity.dto.PurchaseRequestDTO;
+import com.api.tpo.marketplace.entity.dto.PurchaseResponseDTO;
+import com.api.tpo.marketplace.repository.PurchaseDetailsRepository;
 import com.api.tpo.marketplace.repository.PurchaseRepository;
+import com.api.tpo.marketplace.repository.UserRepository;
 import com.api.tpo.marketplace.service.Interfaces.PurchaseService;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class PurchaseServiceImpl implements PurchaseService{
 
-    @Autowired
-    private PurchaseRepository purchaseRepository;
+    private final PurchaseRepository purchaseRepository;
+    private final PurchaseDetailsRepository purchaseDetailRepository;
+    private final UserRepository userRepository;
 
     @Override
-    public Purchase createPurchase(Purchase purchase) {
-        return purchaseRepository.save(purchase);
-    }
+    public PurchaseResponseDTO createPurchase(PurchaseRequestDTO dto) {
+        Purchase purchase = new Purchase();
+        purchase.setBuyer(userRepository.findById(dto.getBuyerId()).orElse(null));
+        purchase.setTotalAmount(dto.getTotalAmount());
+        purchase.setPurchaseState(dto.getPurchaseState());
+        purchase.setMailingAddress(dto.getMailingAddress());
+        purchase.setDate(dto.getDate());
+        purchase.setPaymentMethod(dto.getPaymentMethod());
 
-    @Override
-    public Purchase getPurchaseById(Long id) {
-        return purchaseRepository.findById(id).orElse(null);
-    }
-
-    @Override
-    public List<Purchase> getAllPurchases() {
-        return purchaseRepository.findAll();
-    }
-
-    @Override
-    public Purchase updatePurchase(Long id, Purchase purchase) {
-        if (purchaseRepository.existsById(id)) {
-            purchase.setPurchaseId(id);
-            return purchaseRepository.save(purchase);
+        if (dto.getPurchaseDetailIds() != null && !dto.getPurchaseDetailIds().isEmpty()) {
+            List<PurchaseDetail> purchaseDetails = purchaseDetailRepository.findAllById(dto.getPurchaseDetailIds());
+            purchase.setPurchaseDetails(purchaseDetails);
         }
-        return null;
+
+        Purchase saved = purchaseRepository.save(purchase);
+        return mapToResponse(saved);
+    }
+
+    @Override
+    public PurchaseResponseDTO getPurchaseById(Long id) {
+        Purchase purchase = purchaseRepository.findById(id).orElse(null);
+        return purchase != null ? mapToResponse(purchase) : null;
+    }
+
+    @Override
+    public List<PurchaseResponseDTO> getAllPurchases() {
+        return purchaseRepository.findAll().stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public PurchaseResponseDTO updatePurchase(Long id, PurchaseRequestDTO purchase) {
+        return purchaseRepository.findById(id).map(existingPurchase -> {
+            existingPurchase.setBuyer(userRepository.findById(purchase.getBuyerId()).orElse(null));
+            existingPurchase.setTotalAmount(purchase.getTotalAmount());
+            existingPurchase.setPurchaseState(purchase.getPurchaseState());
+            existingPurchase.setMailingAddress(purchase.getMailingAddress());
+            existingPurchase.setDate(purchase.getDate());
+            existingPurchase.setPaymentMethod(purchase.getPaymentMethod());
+            
+            if (purchase.getPurchaseDetailIds() != null) {
+                List<PurchaseDetail> purchaseDetails = purchaseDetailRepository.findAllById(purchase.getPurchaseDetailIds());
+                existingPurchase.setPurchaseDetails(purchaseDetails);
+            } else {
+                existingPurchase.setPurchaseDetails(null);
+            }
+            Purchase updated = purchaseRepository.save(existingPurchase);
+            return mapToResponse(updated);
+        }).orElse(null);
     }
 
     @Override
     public void deletePurchase(Long id) {
-        purchaseRepository.deleteById(id);
+       if (purchaseRepository.existsById(id)) {
+            purchaseRepository.deleteById(id);
+        }
+    }
+
+    private PurchaseResponseDTO mapToResponse(Purchase purchase) {
+        PurchaseResponseDTO dto = new PurchaseResponseDTO();
+        dto.setPurchaseId(purchase.getPurchaseId());
+        User buyer = purchase.getBuyer();
+        dto.setBuyerName(buyer != null ? buyer.getName() : null);
+        dto.setTotalAmount(purchase.getTotalAmount());
+        dto.setPurchaseState(purchase.getPurchaseState());
+        dto.setMailingAddress(purchase.getMailingAddress());
+        dto.setDate(purchase.getDate());
+        dto.setPaymentMethod(purchase.getPaymentMethod());
+        
+        return dto;
     }
 }

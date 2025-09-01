@@ -3,6 +3,8 @@ package com.api.tpo.marketplace.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -12,7 +14,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.api.tpo.marketplace.entity.Purchase;
+import com.api.tpo.marketplace.entity.dto.PurchaseRequestDTO;
+import com.api.tpo.marketplace.entity.dto.PurchaseResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.PurchaseService;
 
 @RestController
@@ -22,28 +25,38 @@ public class PurchaseController {
     @Autowired
     private PurchaseService purchaseService;
 
-    @PostMapping("/create")
-    public Purchase createPurchase(@RequestBody Purchase purchase) {
-        return purchaseService.createPurchase(purchase);
+    @PostMapping
+    public ResponseEntity<PurchaseResponseDTO> createPurchase(@RequestBody PurchaseRequestDTO dto) {
+        PurchaseResponseDTO create = purchaseService.createPurchase(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(create);
     }
 
     @GetMapping("/{id}")
-    public Purchase getPurchaseById(@PathVariable Long id) {
-        return purchaseService.getPurchaseById(id);
+    public ResponseEntity<PurchaseResponseDTO> getPurchaseById(@PathVariable Long id) {
+        PurchaseResponseDTO purchase = purchaseService.getPurchaseById(id);
+        if (purchase != null) {
+            return ResponseEntity.ok(purchase);
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @GetMapping
-    public List<Purchase> getAllPurchases() {
-        return purchaseService.getAllPurchases();
+    public ResponseEntity<List<PurchaseResponseDTO>> getAllPurchases() {
+        return ResponseEntity.ok(purchaseService.getAllPurchases());
     }
 
     @PutMapping("/{id}")
-    public Purchase updatePurchase(@PathVariable Long id, @RequestBody Purchase purchase) {
-        return purchaseService.updatePurchase(id, purchase);
+    public ResponseEntity<PurchaseResponseDTO> updatePurchase(@PathVariable Long id, @RequestBody PurchaseRequestDTO dto) {
+        PurchaseResponseDTO updatedPurchase = purchaseService.updatePurchase(id, dto);
+        if (updatedPurchase != null) {
+            return ResponseEntity.ok(updatedPurchase);
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @DeleteMapping("/{id}")
-    public void deletePurchase(@PathVariable Long id) {
+    public ResponseEntity<Void> deletePurchase(@PathVariable Long id) {
         purchaseService.deletePurchase(id);
+        return ResponseEntity.noContent().build();
     }
 }
