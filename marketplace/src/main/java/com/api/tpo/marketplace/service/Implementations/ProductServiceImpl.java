@@ -96,4 +96,9 @@ public class ProductServiceImpl implements ProductService {
         }
     }
 
+    @Override
+    public Product getProductEntityById(Long id) {
+        return productRepository.findById(id).orElse(null);
+    }
+
 }
