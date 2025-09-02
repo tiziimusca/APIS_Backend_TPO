@@ -1,6 +1,7 @@
 package com.api.tpo.marketplace.entity.dto;
 
-import java.sql.Date;
+import java.time.LocalDate;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,6 +14,6 @@ import lombok.Setter;
 public class CommentRequestDTO {
     private Long publicationId;
     private String description;
-    private Date commentDate;
+    private LocalDate commentDate;
     private Long userId;
 }

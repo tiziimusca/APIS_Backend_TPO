@@ -3,6 +3,7 @@ package com.api.tpo.marketplace.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,10 +12,11 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.api.tpo.marketplace.entity.Inventory;
+import com.api.tpo.marketplace.entity.dto.InventoryRequestDTO;
+import com.api.tpo.marketplace.entity.dto.InventoryResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.InventoryService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping("/inventory")
@@ -24,28 +26,39 @@ public class InventoryController {
     private InventoryService inventoryService;
 
     @PostMapping("/create")
-    public Inventory createInventory(@RequestBody Inventory inventory) {
-        return inventoryService.createInventory(inventory);
+    public ResponseEntity<InventoryResponseDTO> createInventory(@RequestBody InventoryRequestDTO dto) {
+        InventoryResponseDTO created = inventoryService.createInventory(dto);
+        return ResponseEntity.ok(created); 
     }
 
     @GetMapping("/{id}")
-    public Inventory getInventoryById(@PathVariable Long id) {
-        return inventoryService.getInventoryById(id);
+    public ResponseEntity<InventoryResponseDTO> getInventoryById(@PathVariable Long id) {
+        InventoryResponseDTO dto = inventoryService.getInventoryById(id);
+        if (dto != null) {
+            return ResponseEntity.ok(dto);
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @GetMapping
-    public List<Inventory> getAllInventories() {
-        return inventoryService.getAllInventories();
+    public ResponseEntity<List<InventoryResponseDTO>> getAllInventories() {
+        return ResponseEntity.ok(inventoryService.getAllInventories());
     }
 
     @PutMapping("/{id}")
-    public Inventory updateInventory(@PathVariable Long id, @RequestBody Inventory inventory) {
-        return inventoryService.updateInventory(id, inventory);
+    public ResponseEntity<InventoryResponseDTO> updateInventory(@PathVariable Long id, 
+    @RequestBody InventoryRequestDTO dto) {
+        InventoryResponseDTO updated = inventoryService.updateInventory(id, dto);
+        if (updated != null) {
+            return ResponseEntity.ok(updated);
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @DeleteMapping("/{id}")
-    public void deleteInventory(@PathVariable Long id) {
-        inventoryService.deleteInventory(id);
+    public ResponseEntity<Void> deleteInventory(@PathVariable Long id) {
+            inventoryService.deleteInventory(id);
+        return ResponseEntity.noContent().build();
     }
 }
 

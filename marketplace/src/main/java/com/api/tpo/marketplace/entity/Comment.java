@@ -1,6 +1,6 @@
 package com.api.tpo.marketplace.entity;
 
-import java.sql.Date;
+import java.time.LocalDate;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -35,7 +35,7 @@ public class Comment {
     private String description;
 
     @Column(name = "commentDate", nullable = false)
-    private Date commentDate;
+    private LocalDate commentDate;
     
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)

@@ -2,7 +2,6 @@ package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 
@@ -27,7 +26,7 @@ public class UserServiceImpl implements UserService {
         user.setEmail(dto.getEmail());
         user.setPassword(dto.getPassword()); // encriptar con BCrypt
         user.setBirthDate(dto.getBirthDate());
-        user.setUserType(dto.getUserType());
+        user.setRole(dto.getRole());
         user.setVerification(dto.getVerification());
 
         User saved = userRepository.save(user);
@@ -57,7 +56,7 @@ public class UserServiceImpl implements UserService {
             existing.setEmail(dto.getEmail());
             existing.setPassword(dto.getPassword()); // encriptar
             existing.setBirthDate(dto.getBirthDate());
-            existing.setUserType(dto.getUserType());
+            existing.setRole(dto.getRole());
             existing.setVerification(dto.getVerification());
 
             User updated = userRepository.save(existing);
@@ -81,7 +80,7 @@ public class UserServiceImpl implements UserService {
         dto.setProphilePhoto(user.getProphilePhoto());
         dto.setEmail(user.getEmail());
         dto.setBirthDate(user.getBirthDate());
-        dto.setUserType(user.getUserType());
+        dto.setRole(user.getRole());
         dto.setVerification(user.getVerification());
         return dto;
     }

@@ -2,48 +2,78 @@ package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.api.tpo.marketplace.entity.Favourite;
+import com.api.tpo.marketplace.entity.Publication;
+import com.api.tpo.marketplace.entity.User;
+import com.api.tpo.marketplace.entity.dto.FavouriteRequestDTO;
+import com.api.tpo.marketplace.entity.dto.FavouriteResponseDTO;
 import com.api.tpo.marketplace.repository.FavouriteRepository;
+import com.api.tpo.marketplace.repository.PublicationRepository;
+import com.api.tpo.marketplace.repository.UserRepository;
 import com.api.tpo.marketplace.service.Interfaces.FavouriteService;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class FavouriteServiceImpl implements FavouriteService {
 
-    @Autowired
-    private FavouriteRepository favouriteRepository;
+    private final FavouriteRepository favouriteRepository;
+    private final PublicationRepository publicationRepository;
+    private final UserRepository userRepository;
 
     @Override
-    public Favourite createFavourite(Favourite favourite) {
-        return favouriteRepository.save(favourite);
+    public FavouriteResponseDTO createFavourite(FavouriteRequestDTO dto) {
+        Favourite favourite = new Favourite();
+         Publication publication = publicationRepository.findById(dto.getPublicationId())
+                .orElseThrow(() -> new RuntimeException("Publication not found"));
+        favourite.setPublication(publication);
+        
+        User user = userRepository.findById(dto.getUserId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        favourite.setUser(user);
+
+        Favourite saved =  favouriteRepository.save(favourite);
+        return mapToResponse(saved);
     }
 
     @Override
-    public Favourite getFavouriteById(Long id) {
-        return favouriteRepository.findById(id).orElse(null);
+    public FavouriteResponseDTO getFavouriteById(Long id) {
+        return favouriteRepository.findById(id)
+                .map(this::mapToResponse)
+                .orElse(null);
     }
 
     @Override
-    public List<Favourite> getAllFavourites() {
-        return favouriteRepository.findAll();
+    public List<FavouriteResponseDTO> getAllFavourites() {
+        return favouriteRepository.findAll().stream()
+                .map(this::mapToResponse)
+                .toList();
     }
 
-    @Override
-    public Favourite updateFavourite(Long id, Favourite favourite) {
-        if (favouriteRepository.existsById(id)) {
-            favourite.setFavouriteId(id);
-            return favouriteRepository.save(favourite);
-        }
-        return null;
-    }
 
     @Override
     public void deleteFavourite(Long id) {
         if (favouriteRepository.existsById(id)) {
             favouriteRepository.deleteById(id);
         }
+    }
+
+    private FavouriteResponseDTO mapToResponse(Favourite favourite) {
+        FavouriteResponseDTO dto = new FavouriteResponseDTO();
+        dto.setFavouriteId(favourite.getFavouriteId());
+
+        if (favourite.getPublication() != null) {
+            dto.setPublicationType(favourite.getPublication().getPublicationType());
+        }
+
+        if (favourite.getUser() != null) {
+            dto.setUserName(favourite.getUser().getName() + " " + favourite.getUser().getSurname());
+        }
+
+        return dto;
     }
 
 }

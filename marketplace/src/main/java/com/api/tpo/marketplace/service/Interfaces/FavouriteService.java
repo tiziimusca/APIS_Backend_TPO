@@ -2,16 +2,15 @@ package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
-import com.api.tpo.marketplace.entity.Favourite;
+import com.api.tpo.marketplace.entity.dto.FavouriteRequestDTO;
+import com.api.tpo.marketplace.entity.dto.FavouriteResponseDTO;
 
 public interface FavouriteService {
-    Favourite createFavourite(Favourite favourite);
+    FavouriteResponseDTO createFavourite(FavouriteRequestDTO favourite);
 
-    Favourite getFavouriteById(Long id);
+    FavouriteResponseDTO getFavouriteById(Long id);
 
-    List<Favourite> getAllFavourites();
-
-    Favourite updateFavourite(Long id, Favourite favourite);
+    List<FavouriteResponseDTO> getAllFavourites();
 
     void deleteFavourite(Long id);
 }

@@ -5,6 +5,8 @@ import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -45,8 +47,8 @@ public class User {
     @Column(name = "birth_date", nullable = false)
     private LocalDate birthDate;
 
-    @Column(name = "userType", nullable = false, length = 50) // user, admin, critico CAMBIAR A "ROLE"
-    private String userType;
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
     @Column(name = "verification", nullable = false)
     private Boolean verification;

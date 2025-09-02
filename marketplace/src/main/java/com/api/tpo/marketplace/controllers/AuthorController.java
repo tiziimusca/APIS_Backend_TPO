@@ -2,13 +2,10 @@ package com.api.tpo.marketplace.controllers;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.api.tpo.marketplace.entity.Author;
 import com.api.tpo.marketplace.entity.dto.AuthorRequestDTO;
 import com.api.tpo.marketplace.entity.dto.AuthorResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.AuthorService;

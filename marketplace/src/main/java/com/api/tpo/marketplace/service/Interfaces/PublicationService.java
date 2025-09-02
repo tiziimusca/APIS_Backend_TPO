@@ -2,16 +2,17 @@ package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
-import com.api.tpo.marketplace.entity.Publication;
+import com.api.tpo.marketplace.entity.dto.PublicationRequestDTO;
+import com.api.tpo.marketplace.entity.dto.PublicationResponseDTO;
 
 public interface PublicationService {
-    Publication createPublication(Publication publication);
+    PublicationResponseDTO createPublication(PublicationRequestDTO dto);
 
-    Publication getPublicationById(Long id);
+    PublicationResponseDTO getPublicationById(Long id);
 
-    List<Publication> getAllPublications();
+    List<PublicationResponseDTO> getAllPublications();
 
-    Publication updatePublication(Long id, Publication publication);
+    PublicationResponseDTO updatePublication(Long id, PublicationRequestDTO dto);
     
     void deletePublication(Long id);
 }

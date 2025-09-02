@@ -2,7 +2,6 @@ package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
-import com.api.tpo.marketplace.entity.User;
 import com.api.tpo.marketplace.entity.dto.UserRequestDTO;
 import com.api.tpo.marketplace.entity.dto.UserResponseDTO;
 

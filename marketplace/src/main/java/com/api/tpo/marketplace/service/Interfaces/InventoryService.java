@@ -2,17 +2,18 @@ package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
-import com.api.tpo.marketplace.entity.Inventory;
+import com.api.tpo.marketplace.entity.dto.InventoryRequestDTO;
+import com.api.tpo.marketplace.entity.dto.InventoryResponseDTO;
 
 public interface InventoryService {
 
-    Inventory createInventory(Inventory inventory);
+    InventoryResponseDTO createInventory(InventoryRequestDTO dto);
 
-    Inventory getInventoryById(Long id);
+    InventoryResponseDTO getInventoryById(Long id);
 
-    List<Inventory> getAllInventories();
+    List<InventoryResponseDTO> getAllInventories();
 
-    Inventory updateInventory(Long id, Inventory inventory);
+    InventoryResponseDTO updateInventory(Long id, InventoryRequestDTO dto);
 
     void deleteInventory(Long id);
 
