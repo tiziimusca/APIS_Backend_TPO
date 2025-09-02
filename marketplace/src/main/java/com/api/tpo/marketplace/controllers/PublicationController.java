@@ -60,4 +60,10 @@ public class PublicationController {
         publicationService.deletePublication(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/active")
+    public ResponseEntity<List<PublicationResponseDTO>> getActivePublications() {
+        return ResponseEntity.ok(publicationService.getActivePublications());
+    }
+
 }

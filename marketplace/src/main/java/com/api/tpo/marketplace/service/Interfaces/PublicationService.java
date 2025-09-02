@@ -13,6 +13,8 @@ public interface PublicationService {
     List<PublicationResponseDTO> getAllPublications();
 
     PublicationResponseDTO updatePublication(Long id, PublicationRequestDTO dto);
-    
+
     void deletePublication(Long id);
+
+    List<PublicationResponseDTO> getActivePublications();
 }

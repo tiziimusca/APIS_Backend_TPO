@@ -2,21 +2,16 @@ package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-import com.api.tpo.marketplace.entity.Author;
 import com.api.tpo.marketplace.entity.Image;
 import com.api.tpo.marketplace.entity.Product;
-import com.api.tpo.marketplace.entity.dto.AuthorResponseDTO;
 import com.api.tpo.marketplace.entity.dto.ImageRequestDTO;
 import com.api.tpo.marketplace.entity.dto.ImageResponseDTO;
 import com.api.tpo.marketplace.exceptions.ResourceNotFoundException;
 import com.api.tpo.marketplace.repository.ImageRepository;
 import com.api.tpo.marketplace.repository.ProductRepository;
 import com.api.tpo.marketplace.service.Interfaces.ImageService;
-import com.api.tpo.marketplace.service.Interfaces.ProductService;
 
 import lombok.RequiredArgsConstructor;
 

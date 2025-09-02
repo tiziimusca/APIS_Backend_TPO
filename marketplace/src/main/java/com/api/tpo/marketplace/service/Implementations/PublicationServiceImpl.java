@@ -72,7 +72,9 @@ public class PublicationServiceImpl implements PublicationService {
         return publicationRepository.findById(id).map(existing -> {
             existing.setPrice(dto.getPrice());
             existing.setDiscount(dto.getDiscount());
+            System.out.println(dto.isState());
             existing.setState(dto.isState());
+            System.out.println(existing.isState());
             existing.setPublicationDate(dto.getPublicationDate());
             existing.setPublicationType(dto.getPublicationType());
             if (dto.getPrice() <= 0) {
@@ -110,7 +112,7 @@ public class PublicationServiceImpl implements PublicationService {
         PublicationResponseDTO dto = new PublicationResponseDTO();
 
         dto.setPublicationId(publication.getPublicationId());
-
+        dto.setState(publication.isState());
         if (publication.getProduct() != null) {
             dto.setProductName(publication.getProduct().getProductName());
         }
@@ -120,5 +122,11 @@ public class PublicationServiceImpl implements PublicationService {
         dto.setPublicationType(publication.getPublicationType());
 
         return dto;
+    }
+
+    public List<PublicationResponseDTO> getActivePublications() {
+        return publicationRepository.findByStateTrue().stream()
+                .map(this::mapToResponse)
+                .toList();
     }
 }
