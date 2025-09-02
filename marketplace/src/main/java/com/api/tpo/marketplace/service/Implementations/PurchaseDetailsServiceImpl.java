@@ -2,41 +2,61 @@ package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.api.tpo.marketplace.entity.PurchaseDetail;
+import com.api.tpo.marketplace.entity.dto.PurchaseDetailRequestDTO;
+import com.api.tpo.marketplace.entity.dto.PurchaseDetailResponseDTO;
+import com.api.tpo.marketplace.repository.PublicationRepository;
 import com.api.tpo.marketplace.repository.PurchaseDetailsRepository;
+import com.api.tpo.marketplace.repository.PurchaseRepository;
 import com.api.tpo.marketplace.service.Interfaces.PurchaseDetailsService;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class PurchaseDetailsServiceImpl implements PurchaseDetailsService {
 
-    @Autowired
-    private PurchaseDetailsRepository purchaseDetailsRepository;
+    private final PurchaseDetailsRepository purchaseDetailsRepository;
+    private final PurchaseRepository purchaseRepository;
+    private final PublicationRepository publicationRepository;
 
     @Override
-    public PurchaseDetail createPurchaseDetail(PurchaseDetail purchaseDetail) {
-        return purchaseDetailsRepository.save(purchaseDetail);
+    public PurchaseDetailResponseDTO createPurchaseDetail(PurchaseDetailRequestDTO dto) {
+        PurchaseDetail purchaseDetail = new PurchaseDetail();
+        purchaseDetail.setPurchase(purchaseRepository.findById(dto.getPurchaseId()).orElse(null));
+        purchaseDetail.setPublication(publicationRepository.findById(dto.getPublicationId()).orElse(null));
+        purchaseDetail.setAmount(dto.getAmount());
+        purchaseDetail.setUnitPrice(dto.getUnitPrice());
+
+        PurchaseDetail saved = purchaseDetailsRepository.save(purchaseDetail);
+        return MapToResponse(saved);
     }
 
     @Override
-    public PurchaseDetail getPurchaseDetailById(Long id) {
-        return purchaseDetailsRepository.findById(id).orElse(null);
+    public PurchaseDetailResponseDTO getPurchaseDetailById(Long id) {
+        PurchaseDetail purchaseDetail = purchaseDetailsRepository.findById(id).orElse(null);
+        return MapToResponse(purchaseDetail);
     }
 
     @Override
-    public List<PurchaseDetail> getAllPurchaseDetails() {
-        return purchaseDetailsRepository.findAll();
+    public List<PurchaseDetailResponseDTO> getAllPurchaseDetails() {
+        return purchaseDetailsRepository.findAll().stream()
+                .map(this::MapToResponse)
+                .toList();
     }
 
     @Override
-    public PurchaseDetail updatePurchaseDetail(Long id, PurchaseDetail purchaseDetail) {
-        if (purchaseDetailsRepository.existsById(id)) {
-            purchaseDetail.setPurchaseDetailId(id);
-            return purchaseDetailsRepository.save(purchaseDetail);
-        }
-        return null;
+    public PurchaseDetailResponseDTO updatePurchaseDetail(Long id, PurchaseDetailRequestDTO dto) {
+        return purchaseDetailsRepository.findById(id).map(existingDetail -> {
+            existingDetail.setPurchase(purchaseRepository.findById(dto.getPurchaseId()).orElse(null));
+            existingDetail.setPublication(publicationRepository.findById(dto.getPublicationId()).orElse(null));
+            existingDetail.setAmount(dto.getAmount());
+            existingDetail.setUnitPrice(dto.getUnitPrice());
+            PurchaseDetail updated = purchaseDetailsRepository.save(existingDetail);
+            return MapToResponse(updated);
+        }).orElse(null);
     }
 
     @Override
@@ -45,5 +65,14 @@ public class PurchaseDetailsServiceImpl implements PurchaseDetailsService {
             purchaseDetailsRepository.deleteById(id);
         }
     }
-}
 
+    private PurchaseDetailResponseDTO MapToResponse(PurchaseDetail purchaseDetail) {
+        PurchaseDetailResponseDTO dto = new PurchaseDetailResponseDTO();
+        dto.setPurchaseDetailId(purchaseDetail.getPurchaseDetailId());
+        dto.setPurchaseId(purchaseDetail.getPurchase().getPurchaseId());
+        dto.setPublicationType(purchaseDetail.getPublication().getPublicationType());
+        dto.setAmount(purchaseDetail.getAmount());
+        dto.setUnitPrice(purchaseDetail.getUnitPrice());
+        return dto;
+    }
+}

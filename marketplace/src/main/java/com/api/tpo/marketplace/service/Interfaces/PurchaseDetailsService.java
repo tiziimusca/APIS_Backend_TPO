@@ -2,17 +2,18 @@ package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
-import com.api.tpo.marketplace.entity.PurchaseDetail;
+import com.api.tpo.marketplace.entity.dto.PurchaseDetailRequestDTO;
+import com.api.tpo.marketplace.entity.dto.PurchaseDetailResponseDTO;
 
 public interface PurchaseDetailsService {
 
-    PurchaseDetail createPurchaseDetail(PurchaseDetail purchaseDetail);
+    PurchaseDetailResponseDTO createPurchaseDetail(PurchaseDetailRequestDTO purchaseDetail);
 
-    PurchaseDetail getPurchaseDetailById(Long id);
+    PurchaseDetailResponseDTO getPurchaseDetailById(Long id);
 
-    List<PurchaseDetail> getAllPurchaseDetails();
+    List<PurchaseDetailResponseDTO> getAllPurchaseDetails();
 
-    PurchaseDetail updatePurchaseDetail(Long id, PurchaseDetail purchaseDetail);
+    PurchaseDetailResponseDTO updatePurchaseDetail(Long id, PurchaseDetailRequestDTO purchaseDetail);
 
     void deletePurchaseDetail(Long id);
 
