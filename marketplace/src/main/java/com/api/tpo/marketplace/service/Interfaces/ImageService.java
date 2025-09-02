@@ -2,16 +2,17 @@ package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
-import com.api.tpo.marketplace.entity.Image;
+import com.api.tpo.marketplace.entity.dto.ImageRequestDTO;
+import com.api.tpo.marketplace.entity.dto.ImageResponseDTO;
 
 public interface ImageService {
-    Image createImage(Image image);
+    ImageResponseDTO createImage(ImageRequestDTO image);
 
-    Image getImageById(Long id);
+    ImageResponseDTO getImageById(Long id);
 
-    List<Image> getAllImages();
+    List<ImageResponseDTO> getAllImages();
 
-    Image updateImage(Long id, Image image);
+    ImageResponseDTO updateImage(Long id, ImageRequestDTO image);
 
     void deleteImage(Long id);
 }
