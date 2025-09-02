@@ -1,6 +1,6 @@
 package com.api.tpo.marketplace.entity;
 
-import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.persistence.Column;
@@ -43,7 +43,7 @@ public class Publication {
     private int discount;
 
     @Column(name = "publicationDate", nullable = false, length = 100)
-    private Date publicationDate;
+    private LocalDate publicationDate;
 
     @Column(name = "publicationType", nullable = false, length = 50)
     private String publicationType;

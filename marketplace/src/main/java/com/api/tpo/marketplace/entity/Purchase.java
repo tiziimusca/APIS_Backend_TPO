@@ -1,5 +1,6 @@
 package com.api.tpo.marketplace.entity;
-import java.sql.Date;
+
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.persistence.Column;
@@ -37,14 +38,14 @@ public class Purchase {
 
     @Column(name = "purchaseState", nullable = false)
     private String purchaseState;
-    
+
     @Column(name = "mailingAddress", nullable = false)
     private String mailingAddress;
 
     @Column(name = "date", nullable = false, length = 100)
-    private Date date;
-   
-    @Column(name = "paymentMethod", nullable = false, length = 50) 
+    private LocalDate date;
+
+    @Column(name = "paymentMethod", nullable = false, length = 50)
     private String paymentMethod;
 
     @OneToMany(mappedBy = "purchase")

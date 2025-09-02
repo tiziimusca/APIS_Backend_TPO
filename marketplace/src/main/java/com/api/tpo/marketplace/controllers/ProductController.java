@@ -3,6 +3,7 @@ package com.api.tpo.marketplace.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -29,9 +30,9 @@ public class ProductController {
     private final ProductService productService;
 
     @PostMapping
-    public ResponseEntity <ProductResponseDTO> createProduct(@RequestBody ProductRequestDTO dto) {
+    public ResponseEntity<ProductResponseDTO> createProduct(@RequestBody ProductRequestDTO dto) {
         ProductResponseDTO producto = productService.createProduct(dto);
-        return ResponseEntity.ok(producto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(producto);
     }
 
     @GetMapping("/{id}")
@@ -49,7 +50,8 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProductResponseDTO> updateProduct(@PathVariable Long id, @RequestBody ProductRequestDTO producto) {
+    public ResponseEntity<ProductResponseDTO> updateProduct(@PathVariable Long id,
+            @RequestBody ProductRequestDTO producto) {
         ProductResponseDTO updated = productService.updateProduct(id, producto);
         if (updated != null) {
             return ResponseEntity.ok(updated);
@@ -58,7 +60,7 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProduct (@PathVariable Long id) {
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
         return ResponseEntity.noContent().build();
     }

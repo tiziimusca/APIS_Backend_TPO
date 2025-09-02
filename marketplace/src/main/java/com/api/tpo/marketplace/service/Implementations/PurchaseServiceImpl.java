@@ -2,13 +2,16 @@ package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.api.tpo.marketplace.entity.Purchase;
 import com.api.tpo.marketplace.entity.PurchaseDetail;
 import com.api.tpo.marketplace.entity.User;
 import com.api.tpo.marketplace.entity.dto.PurchaseRequestDTO;
 import com.api.tpo.marketplace.entity.dto.PurchaseResponseDTO;
+import com.api.tpo.marketplace.exceptions.ResourceNotFoundException;
 import com.api.tpo.marketplace.repository.PurchaseDetailsRepository;
 import com.api.tpo.marketplace.repository.PurchaseRepository;
 import com.api.tpo.marketplace.repository.UserRepository;
@@ -18,7 +21,7 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class PurchaseServiceImpl implements PurchaseService{
+public class PurchaseServiceImpl implements PurchaseService {
 
     private final PurchaseRepository purchaseRepository;
     private final PurchaseDetailsRepository purchaseDetailRepository;
@@ -27,12 +30,23 @@ public class PurchaseServiceImpl implements PurchaseService{
     @Override
     public PurchaseResponseDTO createPurchase(PurchaseRequestDTO dto) {
         Purchase purchase = new Purchase();
-        purchase.setBuyer(userRepository.findById(dto.getBuyerId()).orElse(null));
+        purchase.setBuyer(userRepository.findById(dto.getBuyerId())
+                .orElseThrow(() -> new ResourceNotFoundException("Buyer not found with id " + dto.getBuyerId())));
         purchase.setTotalAmount(dto.getTotalAmount());
         purchase.setPurchaseState(dto.getPurchaseState());
         purchase.setMailingAddress(dto.getMailingAddress());
         purchase.setDate(dto.getDate());
         purchase.setPaymentMethod(dto.getPaymentMethod());
+
+        if (dto.getDate() != null && dto.getDate().isAfter(java.time.LocalDate.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The date cannot be in the future.");
+        }
+
+        if (dto.getTotalAmount() <= 0) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST,
+                    "Total amount must be positive.");
+        }
 
         if (dto.getPurchaseDetailIds() != null && !dto.getPurchaseDetailIds().isEmpty()) {
             List<PurchaseDetail> purchaseDetails = purchaseDetailRepository.findAllById(dto.getPurchaseDetailIds());
@@ -59,15 +73,25 @@ public class PurchaseServiceImpl implements PurchaseService{
     @Override
     public PurchaseResponseDTO updatePurchase(Long id, PurchaseRequestDTO purchase) {
         return purchaseRepository.findById(id).map(existingPurchase -> {
-            existingPurchase.setBuyer(userRepository.findById(purchase.getBuyerId()).orElse(null));
+            existingPurchase.setBuyer(userRepository.findById(purchase.getBuyerId())
+                    .orElseThrow(
+                            () -> new ResourceNotFoundException("Buyer not found with id " + purchase.getBuyerId())));
             existingPurchase.setTotalAmount(purchase.getTotalAmount());
             existingPurchase.setPurchaseState(purchase.getPurchaseState());
             existingPurchase.setMailingAddress(purchase.getMailingAddress());
             existingPurchase.setDate(purchase.getDate());
             existingPurchase.setPaymentMethod(purchase.getPaymentMethod());
-            
+            if (purchase.getDate() != null && purchase.getDate().isAfter(java.time.LocalDate.now())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The date cannot be in the future.");
+            }
+            if (purchase.getTotalAmount() <= 0) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST,
+                        "Total amount must be positive.");
+            }
             if (purchase.getPurchaseDetailIds() != null) {
-                List<PurchaseDetail> purchaseDetails = purchaseDetailRepository.findAllById(purchase.getPurchaseDetailIds());
+                List<PurchaseDetail> purchaseDetails = purchaseDetailRepository
+                        .findAllById(purchase.getPurchaseDetailIds());
                 existingPurchase.setPurchaseDetails(purchaseDetails);
             } else {
                 existingPurchase.setPurchaseDetails(null);
@@ -79,7 +103,7 @@ public class PurchaseServiceImpl implements PurchaseService{
 
     @Override
     public void deletePurchase(Long id) {
-       if (purchaseRepository.existsById(id)) {
+        if (purchaseRepository.existsById(id)) {
             purchaseRepository.deleteById(id);
         }
     }
@@ -94,7 +118,7 @@ public class PurchaseServiceImpl implements PurchaseService{
         dto.setMailingAddress(purchase.getMailingAddress());
         dto.setDate(purchase.getDate());
         dto.setPaymentMethod(purchase.getPaymentMethod());
-        
+
         return dto;
     }
 }

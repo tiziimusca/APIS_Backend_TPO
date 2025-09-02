@@ -1,8 +1,11 @@
 package com.api.tpo.marketplace.service.Implementations;
 
+import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.api.tpo.marketplace.entity.Author;
 import com.api.tpo.marketplace.repository.AuthorRepository;
@@ -32,7 +35,13 @@ public class AuthorServiceImpl implements AuthorService {
         author.setDeathDate(dto.getDeathDate());
         author.setNationality(dto.getNationality());
         author.setBirthPlace(dto.getBirthPlace());
-
+        if (dto.getBirthDate() != null && dto.getBirthDate().isAfter(LocalDate.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Birth date cannot be in the future.");
+        }
+        if (dto.getBirthDate() != null && dto.getDeathDate() != null
+                && dto.getBirthDate().isAfter(dto.getDeathDate())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Birth date must be before death date.");
+        }
         // Relacionar productos existentes
         if (dto.getProductIds() != null && !dto.getProductIds().isEmpty()) {
             List<Product> products = productRepository.findAllById(dto.getProductIds());
@@ -66,7 +75,13 @@ public class AuthorServiceImpl implements AuthorService {
             existing.setDeathDate(dto.getDeathDate());
             existing.setNationality(dto.getNationality());
             existing.setBirthPlace(dto.getBirthPlace());
-
+            if (dto.getBirthDate() != null && dto.getBirthDate().isAfter(LocalDate.now())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Birth date cannot be in the future.");
+            }
+            if (dto.getBirthDate() != null && dto.getDeathDate() != null
+                    && dto.getBirthDate().isAfter(dto.getDeathDate())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Birth date must be before death date.");
+            }
             if (dto.getProductIds() != null) {
                 List<Product> products = productRepository.findAllById(dto.getProductIds());
                 existing.setProducts(products);

@@ -9,6 +9,7 @@ import com.api.tpo.marketplace.entity.Publication;
 import com.api.tpo.marketplace.entity.User;
 import com.api.tpo.marketplace.entity.dto.FavouriteRequestDTO;
 import com.api.tpo.marketplace.entity.dto.FavouriteResponseDTO;
+import com.api.tpo.marketplace.exceptions.ResourceNotFoundException;
 import com.api.tpo.marketplace.repository.FavouriteRepository;
 import com.api.tpo.marketplace.repository.PublicationRepository;
 import com.api.tpo.marketplace.repository.UserRepository;
@@ -27,15 +28,16 @@ public class FavouriteServiceImpl implements FavouriteService {
     @Override
     public FavouriteResponseDTO createFavourite(FavouriteRequestDTO dto) {
         Favourite favourite = new Favourite();
-         Publication publication = publicationRepository.findById(dto.getPublicationId())
-                .orElseThrow(() -> new RuntimeException("Publication not found"));
+        Publication publication = publicationRepository.findById(dto.getPublicationId())
+                .orElseThrow(
+                        () -> new ResourceNotFoundException("Publication not found with id " + dto.getPublicationId()));
         favourite.setPublication(publication);
-        
+
         User user = userRepository.findById(dto.getUserId())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + dto.getUserId()));
         favourite.setUser(user);
 
-        Favourite saved =  favouriteRepository.save(favourite);
+        Favourite saved = favouriteRepository.save(favourite);
         return mapToResponse(saved);
     }
 
@@ -52,7 +54,6 @@ public class FavouriteServiceImpl implements FavouriteService {
                 .map(this::mapToResponse)
                 .toList();
     }
-
 
     @Override
     public void deleteFavourite(Long id) {

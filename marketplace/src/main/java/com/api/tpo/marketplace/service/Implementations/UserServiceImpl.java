@@ -29,6 +29,22 @@ public class UserServiceImpl implements UserService {
         user.setRole(dto.getRole());
         user.setVerification(dto.getVerification());
 
+        if (userRepository.existsByEmail(dto.getEmail())) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST,
+                    "Email is already registered.");
+        }
+
+        if (dto.getBirthDate() != null) {
+            java.time.LocalDate today = java.time.LocalDate.now();
+            java.time.Period age = java.time.Period.between(dto.getBirthDate(), today);
+            if (age.getYears() < 18) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST,
+                        "User must be at least 18 years old.");
+            }
+        }
+
         User saved = userRepository.save(user);
         return mapToResponse(saved);
     }
@@ -49,6 +65,17 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDTO updateUser(Long id, UserRequestDTO dto) {
+
+        if (dto.getBirthDate() != null) {
+            java.time.LocalDate today = java.time.LocalDate.now();
+            java.time.Period age = java.time.Period.between(dto.getBirthDate(), today);
+            if (age.getYears() < 18) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST,
+                        "User must be at least 18 years old.");
+            }
+        }
+
         return userRepository.findById(id).map(existing -> {
             existing.setName(dto.getName());
             existing.setSurname(dto.getSurname());
@@ -71,7 +98,6 @@ public class UserServiceImpl implements UserService {
         }
     }
 
-    // 🔑 Mapper: Entity → ResponseDTO
     private UserResponseDTO mapToResponse(User user) {
         UserResponseDTO dto = new UserResponseDTO();
         dto.setUserId(user.getUserId());

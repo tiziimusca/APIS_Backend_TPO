@@ -3,6 +3,7 @@ package com.api.tpo.marketplace.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -29,9 +30,9 @@ public class VerificationController {
     private final VerificationService verificationService;
 
     @PostMapping
-    public ResponseEntity <VerificationResponseDTO> createVerification(@RequestBody VerificationRequestDTO dto) {
+    public ResponseEntity<VerificationResponseDTO> createVerification(@RequestBody VerificationRequestDTO dto) {
         VerificationResponseDTO verification = verificationService.createVerification(dto);
-        return ResponseEntity.ok(verification);
+        return ResponseEntity.status(HttpStatus.CREATED).body(verification);
     }
 
     @GetMapping("/{id}")
@@ -49,7 +50,8 @@ public class VerificationController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<VerificationResponseDTO> updateVerification(@PathVariable Long id, @RequestBody VerificationRequestDTO verification) {
+    public ResponseEntity<VerificationResponseDTO> updateVerification(@PathVariable Long id,
+            @RequestBody VerificationRequestDTO verification) {
         VerificationResponseDTO updated = verificationService.updateVerification(id, verification);
         if (updated != null) {
             return ResponseEntity.ok(updated);
@@ -58,7 +60,7 @@ public class VerificationController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteVerification (@PathVariable Long id) {
+    public ResponseEntity<Void> deleteVerification(@PathVariable Long id) {
         verificationService.deleteVerification(id);
         return ResponseEntity.noContent().build();
     }

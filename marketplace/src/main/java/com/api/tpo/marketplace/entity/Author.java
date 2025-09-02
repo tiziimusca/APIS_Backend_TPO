@@ -1,6 +1,6 @@
 package com.api.tpo.marketplace.entity;
 
-import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.persistence.Column;
@@ -37,10 +37,10 @@ public class Author {
     private String bio;
 
     @Column(name = "birth_date", nullable = false)
-    private Date birthDate;
+    private LocalDate birthDate;
 
     @Column(name = "death_date")
-    private Date deathDate;
+    private LocalDate deathDate;
 
     @Column(name = "nationality", nullable = false, length = 50)
     private String nationality;

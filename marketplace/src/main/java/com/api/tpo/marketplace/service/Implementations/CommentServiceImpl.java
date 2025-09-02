@@ -2,13 +2,16 @@ package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.api.tpo.marketplace.entity.Comment;
 import com.api.tpo.marketplace.entity.Publication;
 import com.api.tpo.marketplace.entity.User;
 import com.api.tpo.marketplace.entity.dto.CommentRequestDTO;
 import com.api.tpo.marketplace.entity.dto.CommentResponseDTO;
+import com.api.tpo.marketplace.exceptions.ResourceNotFoundException;
 import com.api.tpo.marketplace.repository.CommentRepository;
 import com.api.tpo.marketplace.repository.PublicationRepository;
 import com.api.tpo.marketplace.repository.UserRepository;
@@ -29,27 +32,31 @@ public class CommentServiceImpl implements CommentService {
         Comment comment = new Comment();
         comment.setDescription(dto.getDescription());
         comment.setCommentDate(dto.getCommentDate());
-        
+
         Publication publication = publicationRepository.findById(dto.getPublicationId())
-                .orElseThrow(() -> new RuntimeException("Publication not found"));
+                .orElseThrow(
+                        () -> new ResourceNotFoundException("Publication not found with id " + dto.getPublicationId()));
         comment.setPublication(publication);
 
         User user = userRepository.findById(dto.getUserId())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + dto.getUserId()));
         comment.setUser(user);
+
+        if (dto.getCommentDate() != null && dto.getCommentDate().isAfter(java.time.LocalDate.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Comment date cannot be in the future.");
+        }
 
         Comment saved = commentRepository.save(comment);
         return mapToResponse(saved);
 
     }
 
- @Override
+    @Override
     public CommentResponseDTO getCommentById(Long id) {
         return commentRepository.findById(id)
                 .map(this::mapToResponse)
                 .orElse(null);
     }
-
 
     @Override
     public List<CommentResponseDTO> getAllComments() {
@@ -58,12 +65,14 @@ public class CommentServiceImpl implements CommentService {
                 .toList();
     }
 
- @Override
+    @Override
     public CommentResponseDTO updateComment(Long id, CommentRequestDTO dto) {
+        if (dto.getCommentDate() != null && dto.getCommentDate().isAfter(java.time.LocalDate.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Comment date cannot be in the future.");
+        }
         return commentRepository.findById(id).map(existing -> {
             existing.setDescription(dto.getDescription());
             existing.setCommentDate(dto.getCommentDate());
-
             Comment updated = commentRepository.save(existing);
             return mapToResponse(updated);
         }).orElse(null);
@@ -76,7 +85,7 @@ public class CommentServiceImpl implements CommentService {
         }
     }
 
-private CommentResponseDTO mapToResponse(Comment comment) {
+    private CommentResponseDTO mapToResponse(Comment comment) {
         CommentResponseDTO dto = new CommentResponseDTO();
         dto.setCommentId(comment.getCommentId());
         dto.setDescription(comment.getDescription());

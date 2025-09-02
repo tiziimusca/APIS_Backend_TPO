@@ -2,13 +2,15 @@ package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.api.tpo.marketplace.entity.Author;
 import com.api.tpo.marketplace.entity.Product;
 import com.api.tpo.marketplace.entity.dto.ProductRequestDTO;
 import com.api.tpo.marketplace.entity.dto.ProductResponseDTO;
+import com.api.tpo.marketplace.exceptions.ResourceNotFoundException;
 import com.api.tpo.marketplace.repository.AuthorRepository;
 import com.api.tpo.marketplace.repository.ProductRepository;
 import com.api.tpo.marketplace.service.Interfaces.ProductService;
@@ -19,7 +21,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
 
-    @Autowired
     private final ProductRepository productRepository;
     private final AuthorRepository authorRepository;
 
@@ -29,18 +30,23 @@ public class ProductServiceImpl implements ProductService {
         product.setProductName(dto.getProductName());
         product.setDescription(dto.getDescription());
         product.setCathegory(dto.getCathegory());
-        Author author = authorRepository.findById(dto.getAuthorId()).orElse(null);
+        Author author = authorRepository.findById(dto.getAuthorId())
+                .orElseThrow(() -> new ResourceNotFoundException("Author not found with id " + dto.getAuthorId()));
         product.setAuthor(author);
         product.setCreationDate(dto.getCreationDate());
         product.setTechnic(dto.getTechnic());
         product.setPictureState("pending");
+        if (dto.getCreationDate() != null && dto.getCreationDate().isAfter(java.time.LocalDate.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Creation date cannot be in the future.");
+        }
+
         return mapToResponse(productRepository.save(product));
     }
 
     private ProductResponseDTO mapToResponse(Product product) {
-        ProductResponseDTO dto = new ProductResponseDTO(); 
+        ProductResponseDTO dto = new ProductResponseDTO();
         dto.setProductId(product.getProductId());
-        dto.setProductName(product.getProductName());  
+        dto.setProductName(product.getProductName());
         dto.setDescription(product.getDescription());
         dto.setCathegory(product.getCathegory());
         dto.setAuthorName(product.getAuthor().getName());
@@ -52,7 +58,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public ProductResponseDTO getProductById(Long id) {
-        Product product=  productRepository.findById(id).orElse(null);
+        Product product = productRepository.findById(id).orElse(null);
         return product != null ? mapToResponse(product) : null;
     }
 
@@ -67,9 +73,13 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponseDTO updateProduct(Long id, ProductRequestDTO product) {
         return productRepository.findById(id).map(existingProduct -> {
             existingProduct.setProductName(product.getProductName());
+            if (product.getCreationDate() != null && product.getCreationDate().isAfter(java.time.LocalDate.now())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Creation date cannot be in the future.");
+            }
             existingProduct.setDescription(product.getDescription());
             existingProduct.setCathegory(product.getCathegory());
-            Author author = authorRepository.findById(product.getAuthorId()).orElse(null);
+            Author author = authorRepository.findById(product.getAuthorId()).orElseThrow(
+                    () -> new ResourceNotFoundException("Author not found with id " + product.getAuthorId()));
             existingProduct.setAuthor(author);
             existingProduct.setCreationDate(product.getCreationDate());
             existingProduct.setTechnic(product.getTechnic());

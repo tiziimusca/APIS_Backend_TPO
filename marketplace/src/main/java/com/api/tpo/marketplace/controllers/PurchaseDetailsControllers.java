@@ -17,9 +17,7 @@ import com.api.tpo.marketplace.entity.dto.PurchaseDetailRequestDTO;
 import com.api.tpo.marketplace.entity.dto.PurchaseDetailResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.PurchaseDetailsService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
-
-
+import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping("/purchase-details")
@@ -29,7 +27,8 @@ public class PurchaseDetailsControllers {
     private PurchaseDetailsService purchaseDetailsService;
 
     @PostMapping
-    public ResponseEntity<PurchaseDetailResponseDTO> createPurchaseDetail(@RequestBody PurchaseDetailRequestDTO purchaseDetail) {
+    public ResponseEntity<PurchaseDetailResponseDTO> createPurchaseDetail(
+            @RequestBody PurchaseDetailRequestDTO purchaseDetail) {
         PurchaseDetailResponseDTO created = purchaseDetailsService.createPurchaseDetail(purchaseDetail);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -49,7 +48,8 @@ public class PurchaseDetailsControllers {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<PurchaseDetailResponseDTO> updatePurchaseDetail(@PathVariable Long id, @RequestBody PurchaseDetailRequestDTO purchaseDetail) {
+    public ResponseEntity<PurchaseDetailResponseDTO> updatePurchaseDetail(@PathVariable Long id,
+            @RequestBody PurchaseDetailRequestDTO purchaseDetail) {
         PurchaseDetailResponseDTO updated = purchaseDetailsService.updatePurchaseDetail(id, purchaseDetail);
         if (updated != null) {
             return ResponseEntity.ok(updated);

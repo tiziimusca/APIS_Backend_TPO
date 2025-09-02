@@ -3,6 +3,7 @@ package com.api.tpo.marketplace.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,10 +26,10 @@ public class InventoryController {
     @Autowired
     private InventoryService inventoryService;
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<InventoryResponseDTO> createInventory(@RequestBody InventoryRequestDTO dto) {
         InventoryResponseDTO created = inventoryService.createInventory(dto);
-        return ResponseEntity.ok(created); 
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @GetMapping("/{id}")
@@ -46,8 +47,8 @@ public class InventoryController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<InventoryResponseDTO> updateInventory(@PathVariable Long id, 
-    @RequestBody InventoryRequestDTO dto) {
+    public ResponseEntity<InventoryResponseDTO> updateInventory(@PathVariable Long id,
+            @RequestBody InventoryRequestDTO dto) {
         InventoryResponseDTO updated = inventoryService.updateInventory(id, dto);
         if (updated != null) {
             return ResponseEntity.ok(updated);
@@ -57,8 +58,7 @@ public class InventoryController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteInventory(@PathVariable Long id) {
-            inventoryService.deleteInventory(id);
+        inventoryService.deleteInventory(id);
         return ResponseEntity.noContent().build();
     }
 }
-

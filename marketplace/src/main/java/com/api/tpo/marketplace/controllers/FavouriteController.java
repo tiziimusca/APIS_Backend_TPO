@@ -3,6 +3,7 @@ package com.api.tpo.marketplace.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -10,7 +11,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.api.tpo.marketplace.entity.dto.FavouriteRequestDTO;
 import com.api.tpo.marketplace.entity.dto.FavouriteResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.FavouriteService;
-
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,10 +25,10 @@ public class FavouriteController {
     @Autowired
     private FavouriteService favouriteService;
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<FavouriteResponseDTO> createImage(@RequestBody FavouriteRequestDTO dto) {
         FavouriteResponseDTO created = favouriteService.createFavourite(dto);
-        return ResponseEntity.ok(created);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @GetMapping("/{id}")
@@ -45,10 +45,9 @@ public class FavouriteController {
         return ResponseEntity.ok(favouriteService.getAllFavourites());
     }
 
-
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteFavourite (@PathVariable Long id) {
-        favouriteService.deleteFavourite(id);     
+    public ResponseEntity<Void> deleteFavourite(@PathVariable Long id) {
+        favouriteService.deleteFavourite(id);
         return ResponseEntity.noContent().build();
     }
 

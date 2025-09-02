@@ -1,6 +1,6 @@
 package com.api.tpo.marketplace.entity.dto;
 
-import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,7 +16,7 @@ public class PurchaseRequestDTO {
     private int totalAmount;
     private String purchaseState;
     private String mailingAddress;
-    private Date date;
+    private LocalDate date;
     private String paymentMethod;
     private List<Long> purchaseDetailIds;
 }

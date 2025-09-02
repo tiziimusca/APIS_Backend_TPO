@@ -51,7 +51,7 @@ public class User {
     private Role role;
 
     @Column(name = "verification", nullable = false)
-    private Boolean verification;
+    private Boolean verification = false;
 
     @OneToMany(mappedBy = "user")
     private List<Inventory> inventories;

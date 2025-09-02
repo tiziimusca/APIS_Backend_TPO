@@ -10,4 +10,6 @@ import com.api.tpo.marketplace.entity.User;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmail(String mail);
+
+    boolean existsByEmail(String email);
 }

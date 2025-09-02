@@ -1,6 +1,7 @@
 package com.api.tpo.marketplace.entity.dto;
 
-import java.sql.Date;
+import java.time.LocalDate;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,6 +17,6 @@ public class PublicationResponseDTO {
     private double price;
     private boolean state;
     private int discount;
-    private Date publicationDate;
+    private LocalDate publicationDate;
     private String publicationType;
 }
