@@ -17,4 +17,12 @@ public interface PublicationService {
     void deletePublication(Long id);
 
     List<PublicationResponseDTO> getActivePublications();
+
+    List<PublicationResponseDTO> findByPublicationType(String publicationType);
+
+    List<PublicationResponseDTO> getPublicationsByPriceRange(Double minPrice, Double maxPrice);
+
+    List<PublicationResponseDTO> getPublicationByDiscount(int discount);
+
+
 }

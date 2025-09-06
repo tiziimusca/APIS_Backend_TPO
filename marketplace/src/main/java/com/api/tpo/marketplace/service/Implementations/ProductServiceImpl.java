@@ -1,5 +1,6 @@
 package com.api.tpo.marketplace.service.Implementations;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -99,6 +100,66 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public Product getProductEntityById(Long id) {
         return productRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public List<ProductResponseDTO> getProductsByName(String productName) {
+        List<Product> products = productRepository.searchByName(productName);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public List<ProductResponseDTO> getProductsByDescription(String description) {
+        List<Product> products = productRepository.searchByDescription(description);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    } 
+
+    @Override
+    public List<ProductResponseDTO> getProductsByAuthor(String author) {
+        Author authorEntity = authorRepository.findByNameContainingAllIgnoringCase(author);
+        if (authorEntity == null) {
+            throw new ResourceNotFoundException("Author not found with name " + author);
+        }
+        List<Product> products = productRepository.findByAuthor(authorEntity);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public List<ProductResponseDTO> getProductsByCathegory(String cathegory) {
+        List<Product> products = productRepository.findByCathegory(cathegory);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public List<ProductResponseDTO> getProductsByTechnic(String technic) {
+        List<Product> products = productRepository.findByTechnic(technic);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public List<ProductResponseDTO> getProductsByCreationDate(LocalDate creationDate) {
+        List<Product> products = productRepository.findByCreationDate(creationDate);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public List<ProductResponseDTO> getProductsByPictureState(String pictureState) {
+        List<Product> products = productRepository.findByPictureState(pictureState);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
     }
 
 }

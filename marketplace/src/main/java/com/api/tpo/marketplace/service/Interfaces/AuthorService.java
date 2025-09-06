@@ -16,4 +16,6 @@ public interface AuthorService {
 
     void deleteAuthor(Long id);
 
+    AuthorResponseDTO getAuthorByName(String name);
+
 }

@@ -6,8 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.api.tpo.marketplace.entity.Publication;
 import com.api.tpo.marketplace.entity.Product;
+import com.api.tpo.marketplace.entity.Publication;
 import com.api.tpo.marketplace.entity.dto.PublicationRequestDTO;
 import com.api.tpo.marketplace.entity.dto.PublicationResponseDTO;
 import com.api.tpo.marketplace.exceptions.ResourceNotFoundException;
@@ -124,8 +124,30 @@ public class PublicationServiceImpl implements PublicationService {
         return dto;
     }
 
+    @Override
     public List<PublicationResponseDTO> getActivePublications() {
         return publicationRepository.findByStateTrue().stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public List<PublicationResponseDTO> findByPublicationType(String publicationType) {
+        return publicationRepository.findByPublicationType(publicationType).stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public List<PublicationResponseDTO> getPublicationsByPriceRange(Double minPrice, Double maxPrice) {
+        return publicationRepository.findByPriceBetween(minPrice, maxPrice).stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public List<PublicationResponseDTO> getPublicationByDiscount(int discount) {
+        return publicationRepository.findByDiscount(discount).stream()
                 .map(this::mapToResponse)
                 .toList();
     }

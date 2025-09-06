@@ -8,15 +8,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.api.tpo.marketplace.entity.Author;
-import com.api.tpo.marketplace.repository.AuthorRepository;
-import com.api.tpo.marketplace.service.Interfaces.AuthorService;
-
-import lombok.RequiredArgsConstructor;
-
 import com.api.tpo.marketplace.entity.Product;
 import com.api.tpo.marketplace.entity.dto.AuthorRequestDTO;
 import com.api.tpo.marketplace.entity.dto.AuthorResponseDTO;
+import com.api.tpo.marketplace.repository.AuthorRepository;
 import com.api.tpo.marketplace.repository.ProductRepository;
+import com.api.tpo.marketplace.service.Interfaces.AuthorService;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
@@ -97,6 +96,12 @@ public class AuthorServiceImpl implements AuthorService {
         if (authorRepository.existsById(id)) {
             authorRepository.deleteById(id);
         }
+    }
+
+    @Override
+    public AuthorResponseDTO getAuthorByName(String name) {
+        Author author = authorRepository.findByNameContainingAllIgnoringCase(name);
+        return author != null ? mapToResponse(author) : null;
     }
 
     // 🔑 Mapper: Entity → ResponseDTO

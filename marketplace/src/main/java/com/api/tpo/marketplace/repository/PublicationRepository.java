@@ -12,4 +12,10 @@ public interface PublicationRepository extends JpaRepository<Publication, Long> 
     // Custom query methods can be defined here
     List<Publication> findByStateTrue();
 
+    List<Publication> findByPublicationType(String publicationType);
+
+    List<Publication> findByPriceBetween(Double minPrice, Double maxPrice);
+
+    List<Publication> findByDiscount(int discount);
+
 }

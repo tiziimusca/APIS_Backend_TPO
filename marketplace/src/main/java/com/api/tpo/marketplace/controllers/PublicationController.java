@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.api.tpo.marketplace.entity.dto.PublicationRequestDTO;
@@ -64,6 +65,24 @@ public class PublicationController {
     @GetMapping("/active")
     public ResponseEntity<List<PublicationResponseDTO>> getActivePublications() {
         return ResponseEntity.ok(publicationService.getActivePublications());
+    }
+
+    @GetMapping("/type/{publicationType}")
+    public ResponseEntity<List<PublicationResponseDTO>> findByPublicationType(@PathVariable String publicationType) {
+        return ResponseEntity.ok(publicationService.findByPublicationType(publicationType));
+    }
+
+    @GetMapping("/price-range")
+    public ResponseEntity<List<PublicationResponseDTO>> getPublicationsByPriceRange(
+            @RequestParam Double minPrice,
+            @RequestParam Double maxPrice) {
+        return ResponseEntity.ok(publicationService.getPublicationsByPriceRange(minPrice, maxPrice));
+    }
+
+    @GetMapping("/search-discount")
+    public ResponseEntity<List<PublicationResponseDTO>> getPublicationByDiscount(
+            @RequestParam int discount) {
+        return ResponseEntity.ok(publicationService.getPublicationByDiscount(discount));
     }
 
 }
