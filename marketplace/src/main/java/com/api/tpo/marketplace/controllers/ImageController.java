@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/images")
@@ -27,8 +29,10 @@ public class ImageController {
     private ImageService imageService;
 
     @PostMapping
-    public ResponseEntity<ImageResponseDTO> createImage(@RequestBody ImageRequestDTO dto) {
-        ImageResponseDTO created = imageService.createImage(dto);
+    public ResponseEntity<ImageResponseDTO> createImage(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam("productId") Long productId) {
+        ImageResponseDTO created = imageService.createImage(file, productId);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 

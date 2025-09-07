@@ -4,9 +4,10 @@ import java.util.List;
 
 import com.api.tpo.marketplace.entity.dto.ImageRequestDTO;
 import com.api.tpo.marketplace.entity.dto.ImageResponseDTO;
+import org.springframework.web.multipart.MultipartFile;
 
 public interface ImageService {
-    ImageResponseDTO createImage(ImageRequestDTO image);
+    ImageResponseDTO createImage(MultipartFile file, Long productId);
 
     ImageResponseDTO getImageById(Long id);
 

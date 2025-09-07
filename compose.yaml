@@ -5,9 +5,9 @@ services:
     working_dir: /app
     volumes:
       - ./marketplace:/app
-    command: ["mvn", "spring-boot:run"]
+    command: ["mvn", "clean", "spring-boot:run"]
     ports:
-      - "8080:8080"
+      - "3000:3000"
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/marketplace_db
       SPRING_DATASOURCE_USERNAME: marketplace_user
