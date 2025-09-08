@@ -11,10 +11,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.api.tpo.marketplace.controllers.config.JwtService;
 import com.api.tpo.marketplace.entity.dto.PublicationRequestDTO;
 import com.api.tpo.marketplace.entity.dto.PublicationResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.PublicationService;
@@ -26,8 +28,20 @@ public class PublicationController {
     @Autowired
     private PublicationService publicationService;
 
+    @Autowired
+    private JwtService jwtService;
+
     @PostMapping
-    public ResponseEntity<PublicationResponseDTO> createPublication(@RequestBody PublicationRequestDTO dto) {
+    public ResponseEntity<PublicationResponseDTO> createPublication(@RequestBody PublicationRequestDTO dto,
+            @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        if (!roleFromToken.equals("USER") && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         PublicationResponseDTO created = publicationService.createPublication(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -48,16 +62,43 @@ public class PublicationController {
 
     @PutMapping("/{id}")
     public ResponseEntity<PublicationResponseDTO> updatePublication(@PathVariable Long id,
-            @RequestBody PublicationRequestDTO dto) {
+            @RequestBody PublicationRequestDTO dto,
+            @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        //Long ownerId = publicationService.getOwnerIdByPublication(id);
+
+        //if (!userIdFromToken.equals(ownerId) && !roleFromToken.equals("ADMIN")) {
+        //    return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        //}
+
         PublicationResponseDTO updated = publicationService.updatePublication(id, dto);
-        if (updated != null) {
-            return ResponseEntity.ok(updated);
-        }
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(updated);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletePublication(@PathVariable Long id) {
+    public ResponseEntity<Void> deletePublication(@PathVariable Long id,
+            @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        PublicationResponseDTO publication = publicationService.getPublicationById(id);
+        if (publication == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+      //  Long ownerId = publicationService.getOwnerIdByPublication(id);
+
+       // if (!userIdFromToken.equals(ownerId) && !roleFromToken.equals("ADMIN")) {
+       //     return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+       // }
+
+
         publicationService.deletePublication(id);
         return ResponseEntity.noContent().build();
     }

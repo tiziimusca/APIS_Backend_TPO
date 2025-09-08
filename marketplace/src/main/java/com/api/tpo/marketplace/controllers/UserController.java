@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.api.tpo.marketplace.controllers.config.JwtService;
 import com.api.tpo.marketplace.entity.dto.UserRequestDTO;
 import com.api.tpo.marketplace.entity.dto.UserResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.UserService;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 @RestController
 @RequestMapping("/users")
@@ -26,6 +28,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class UserController {
 
     private final UserService userService;
+    private final JwtService jwtService;
 
     @PostMapping
     public ResponseEntity<UserResponseDTO> createUser(@RequestBody UserRequestDTO dto) {
@@ -34,7 +37,20 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponseDTO> getUserById(@PathVariable Long id) {
+    public ResponseEntity<UserResponseDTO> getUserById(@PathVariable Long id,
+    @RequestHeader("Authorization") String token) {
+        
+    String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        if (!userIdFromToken.equals(id) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+    if (!userIdFromToken.equals(id) && !roleFromToken.equals("ADMIN")) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+    }
         UserResponseDTO dto = userService.getUserById(id);
         if (dto != null) {
             return ResponseEntity.ok(dto);
@@ -49,7 +65,19 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UserResponseDTO> updateUser(@PathVariable Long id, @RequestBody UserRequestDTO dto) {
+    public ResponseEntity<UserResponseDTO> updateUser(
+            @PathVariable Long id,
+            @RequestBody UserRequestDTO dto,
+            @RequestHeader("Authorization") String token
+    ) {
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        if (!userIdFromToken.equals(id) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         UserResponseDTO updated = userService.updateUser(id, dto);
         if (updated != null) {
             return ResponseEntity.ok(updated);
@@ -58,7 +86,19 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteUser(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteUser(
+            @PathVariable Long id,
+            @RequestHeader("Authorization") String token
+    ) {
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        if (!userIdFromToken.equals(id) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
     }
 }

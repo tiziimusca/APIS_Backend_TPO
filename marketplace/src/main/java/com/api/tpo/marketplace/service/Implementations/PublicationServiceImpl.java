@@ -151,4 +151,9 @@ public class PublicationServiceImpl implements PublicationService {
                 .map(this::mapToResponse)
                 .toList();
     }
+
+  //  @Override
+   // public Long getOwnerIdByPublication(Long publicationId) {
+    //    return publicationRepository.findOwnerIdByPublicationId(publicationId);
+   // }
 }

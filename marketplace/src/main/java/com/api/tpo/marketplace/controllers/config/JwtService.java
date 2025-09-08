@@ -7,6 +7,8 @@ import java.util.function.Function;
 import javax.crypto.SecretKey;
 import org.springframework.stereotype.Service;
 
+import com.api.tpo.marketplace.entity.User;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -25,17 +27,15 @@ public class JwtService {
         return buildToken(userDetails, jwtExpiration);
     }
 
-    private String buildToken(
-            UserDetails userDetails,
-            long expiration) {
-        return Jwts
-                .builder()
-                .subject(userDetails.getUsername()) // prueba@hotmail.com
-                .issuedAt(new Date(System.currentTimeMillis()))
-                .claim("Gisele", 1234567)
-                .expiration(new Date(System.currentTimeMillis() + expiration))
-                .signWith(getSecretKey())
-                .compact();
+private String buildToken(UserDetails userDetails, long expiration) {
+    return Jwts.builder()
+            .setSubject(userDetails.getUsername())
+            .claim("userId", ((User) userDetails).getUserId())
+            .claim("role", ((User) userDetails).getRole().name())
+            .setIssuedAt(new Date(System.currentTimeMillis()))
+            .setExpiration(new Date(System.currentTimeMillis() + expiration))
+            .signWith(getSecretKey())
+            .compact();
     }
 
     public boolean isTokenValid(String token, UserDetails userDetails) {
@@ -49,6 +49,14 @@ public class JwtService {
 
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
+    }
+
+    public Long extractUserId(String token) {
+        return extractClaim(token, claims -> claims.get("userId", Long.class));
+    }
+
+    public String extractUserRole(String token) {
+        return extractClaim(token, claims -> claims.get("role", String.class));
     }
 
     public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {

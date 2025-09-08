@@ -11,9 +11,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.api.tpo.marketplace.controllers.config.JwtService;
 import com.api.tpo.marketplace.entity.dto.CommentRequestDTO;
 import com.api.tpo.marketplace.entity.dto.CommentResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.CommentService;
@@ -24,6 +26,9 @@ public class CommentController {
 
     @Autowired
     private CommentService commentService;
+
+    @Autowired
+    private JwtService jwtService;
 
     @PostMapping
     public ResponseEntity<CommentResponseDTO> createComment(@RequestBody CommentRequestDTO dto) {
@@ -48,7 +53,18 @@ public class CommentController {
     @PutMapping("/{id}")
     public ResponseEntity<CommentResponseDTO> updateComment(
             @PathVariable Long id,
-            @RequestBody CommentRequestDTO dto) {
+            @RequestBody CommentRequestDTO dto,
+            @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        // validar que sea admin o dueño del comentario
+        if (!dto.getUserId().equals(userIdFromToken) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         CommentResponseDTO updated = commentService.updateComment(id, dto);
         if (updated != null) {
             return ResponseEntity.ok(updated);
@@ -58,6 +74,7 @@ public class CommentController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteComment(@PathVariable Long id) {
+
         commentService.deleteComment(id);
         return ResponseEntity.noContent().build();
     }

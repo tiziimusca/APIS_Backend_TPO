@@ -24,5 +24,6 @@ public interface PublicationService {
 
     List<PublicationResponseDTO> getPublicationByDiscount(int discount);
 
+    //Long getOwnerIdByPublication(Long publicationId);
 
 }
