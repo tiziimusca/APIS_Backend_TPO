@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import com.api.tpo.marketplace.entity.Inventory;
 import com.api.tpo.marketplace.entity.dto.InventoryRequestDTO;
 import com.api.tpo.marketplace.entity.dto.InventoryResponseDTO;
 
@@ -24,4 +26,6 @@ public interface InventoryService {
     List<InventoryResponseDTO> findAllByOrderByStockAsc();
 
     List<InventoryResponseDTO> findAllByOrderByStockDesc();
+
+    Inventory getInventoryEntityById(Long id);
 }

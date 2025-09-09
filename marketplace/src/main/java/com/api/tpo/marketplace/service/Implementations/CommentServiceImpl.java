@@ -99,4 +99,10 @@ public class CommentServiceImpl implements CommentService {
 
         return dto;
     }
+
+    
+    public Comment getCommentEntityById(Long id) {
+        return commentRepository.findById(id).orElse(null);
+    }
+
 }
