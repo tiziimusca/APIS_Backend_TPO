@@ -82,4 +82,10 @@ public class FavouriteServiceImpl implements FavouriteService {
                 .map(this::mapToResponse)
                 .toList();
     }
+
+    
+    public Favourite getFavouriteEntityById(Long id) {
+        return favouriteRepository.findById(id).orElse(null);
+    }
+
 }

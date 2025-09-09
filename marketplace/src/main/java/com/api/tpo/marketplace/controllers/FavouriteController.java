@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.api.tpo.marketplace.controllers.config.JwtService;
+import com.api.tpo.marketplace.entity.Favourite;
 import com.api.tpo.marketplace.entity.dto.FavouriteRequestDTO;
 import com.api.tpo.marketplace.entity.dto.FavouriteResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.FavouriteService;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 @RestController
 @RequestMapping("/favourites")
@@ -38,7 +40,23 @@ public class FavouriteController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<FavouriteResponseDTO> getFavouriteById(@PathVariable Long id) {
+    public ResponseEntity<FavouriteResponseDTO> getFavouriteById(@PathVariable Long id,
+    @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        Favourite favourite = favouriteService.getFavouriteEntityById(id);
+        if (favourite == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Long ownerId = favourite.getUser().getUserId();
+        if (!ownerId.equals(userIdFromToken) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         FavouriteResponseDTO dto = favouriteService.getFavouriteById(id);
         if (dto != null) {
             return ResponseEntity.ok(dto);
@@ -52,7 +70,24 @@ public class FavouriteController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteFavourite(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteFavourite(@PathVariable Long id,
+    @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        Favourite favourite = favouriteService.getFavouriteEntityById(id);
+        if (favourite == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Long ownerId = favourite.getUser().getUserId();
+        if (!ownerId.equals(userIdFromToken) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+
         favouriteService.deleteFavourite(id);
         return ResponseEntity.noContent().build();
     }

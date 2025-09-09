@@ -130,4 +130,10 @@ public class InventoryServiceImpl implements InventoryService {
                 .toList();
     }
 
+    
+    public Inventory getInventoryEntityById(Long id) {
+        return inventoryRepository.findById(id).orElse(null);
+    }
+
+
 }

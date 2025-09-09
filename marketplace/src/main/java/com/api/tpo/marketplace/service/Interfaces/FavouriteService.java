@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import com.api.tpo.marketplace.entity.Favourite;
 import com.api.tpo.marketplace.entity.dto.FavouriteRequestDTO;
 import com.api.tpo.marketplace.entity.dto.FavouriteResponseDTO;
 
@@ -17,4 +19,6 @@ public interface FavouriteService {
     void deleteFavourite(Long id);
 
     List<FavouriteResponseDTO> getFavouritesByUserId(Long userId);
+
+    Favourite getFavouriteEntityById(Long id);
 }

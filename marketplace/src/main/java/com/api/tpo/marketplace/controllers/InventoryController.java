@@ -15,11 +15,14 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.api.tpo.marketplace.controllers.config.JwtService;
+import com.api.tpo.marketplace.entity.Inventory;
 import com.api.tpo.marketplace.entity.dto.InventoryRequestDTO;
 import com.api.tpo.marketplace.entity.dto.InventoryResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.InventoryService;
 
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 @RestController
 @RequestMapping("/inventory")
@@ -28,6 +31,9 @@ public class InventoryController {
     @Autowired
     private InventoryService inventoryService;
 
+    @Autowired
+    private JwtService jwtService;
+
     @PostMapping
     public ResponseEntity<InventoryResponseDTO> createInventory(@RequestBody InventoryRequestDTO dto) {
         InventoryResponseDTO created = inventoryService.createInventory(dto);
@@ -35,7 +41,24 @@ public class InventoryController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<InventoryResponseDTO> getInventoryById(@PathVariable Long id) {
+    public ResponseEntity<InventoryResponseDTO> getInventoryById(@PathVariable Long id
+,
+            @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        Inventory inventory = inventoryService.getInventoryEntityById(id);
+        if (inventory == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Long ownerId = inventory.getUser().getUserId();
+        if (!ownerId.equals(userIdFromToken) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         InventoryResponseDTO dto = inventoryService.getInventoryById(id);
         if (dto != null) {
             return ResponseEntity.ok(dto);
@@ -50,7 +73,24 @@ public class InventoryController {
 
     @PutMapping("/{id}")
     public ResponseEntity<InventoryResponseDTO> updateInventory(@PathVariable Long id,
-            @RequestBody InventoryRequestDTO dto) {
+            @RequestBody InventoryRequestDTO dto
+,
+            @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        Inventory inventory = inventoryService.getInventoryEntityById(id);
+        if (inventory == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Long ownerId = inventory.getUser().getUserId();
+        if (!ownerId.equals(userIdFromToken) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         InventoryResponseDTO updated = inventoryService.updateInventory(id, dto);
         if (updated != null) {
             return ResponseEntity.ok(updated);
@@ -59,7 +99,23 @@ public class InventoryController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteInventory(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteInventory(@PathVariable Long id,
+    @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        Inventory inventory = inventoryService.getInventoryEntityById(id);
+        if (inventory == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Long ownerId = inventory.getUser().getUserId();
+        if (!ownerId.equals(userIdFromToken) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         inventoryService.deleteInventory(id);
         return ResponseEntity.noContent().build();
     }
