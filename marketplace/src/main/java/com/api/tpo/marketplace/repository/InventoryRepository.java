@@ -14,4 +14,7 @@ public interface InventoryRepository extends JpaRepository<Inventory, Long> {
     List<Inventory> findAllByOrderByStockAsc();
 
     List<Inventory> findAllByOrderByStockDesc();
+
+    boolean existsByProductProductIdAndUserUserId(Long productId, Long userId);
+    
 }

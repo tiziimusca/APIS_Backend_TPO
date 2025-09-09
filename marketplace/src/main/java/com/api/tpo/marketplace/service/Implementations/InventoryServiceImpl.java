@@ -135,5 +135,11 @@ public class InventoryServiceImpl implements InventoryService {
         return inventoryRepository.findById(id).orElse(null);
     }
 
+    
+    public boolean userOwnsProduct(Long productId, Long userId) {
+        return inventoryRepository.existsByProductProductIdAndUserUserId(productId, userId);
+    }
+
+
 
 }

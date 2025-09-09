@@ -28,4 +28,6 @@ public interface InventoryService {
     List<InventoryResponseDTO> findAllByOrderByStockDesc();
 
     Inventory getInventoryEntityById(Long id);
+
+    boolean userOwnsProduct(Long productId, Long userId);
 }

@@ -133,4 +133,10 @@ public class PurchaseServiceImpl implements PurchaseService {
                 .map(this::mapToResponse)
                 .toList();
     }
+
+    
+    public Purchase getPurchaseEntityById(Long id) {
+        return purchaseRepository.findById(id).orElse(null);
+    }
+
 }

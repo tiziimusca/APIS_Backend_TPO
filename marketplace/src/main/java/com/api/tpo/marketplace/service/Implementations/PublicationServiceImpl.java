@@ -170,4 +170,10 @@ public class PublicationServiceImpl implements PublicationService {
                 .map(this::mapToResponse)
                 .toList();
     }
+
+    
+    public Publication getPublicationEntityById(Long id) {
+        return publicationRepository.findById(id).orElse(null);
+    }
+
 }

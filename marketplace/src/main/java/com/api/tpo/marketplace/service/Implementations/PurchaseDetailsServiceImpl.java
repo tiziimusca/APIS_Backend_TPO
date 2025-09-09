@@ -97,4 +97,8 @@ public class PurchaseDetailsServiceImpl implements PurchaseDetailsService {
         dto.setUnitPrice(purchaseDetail.getUnitPrice());
         return dto;
     }
+
+    public PurchaseDetail getPurchaseDetailEntityById(Long id) {
+        return purchaseDetailsRepository.findById(id).orElse(null);
+    }
 }

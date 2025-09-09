@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import com.api.tpo.marketplace.entity.Purchase;
 import com.api.tpo.marketplace.entity.dto.PurchaseRequestDTO;
 import com.api.tpo.marketplace.entity.dto.PurchaseResponseDTO;
 
@@ -21,4 +23,6 @@ public interface PurchaseService {
     List<PurchaseResponseDTO> getPurchasesByUserId(Long userId);
 
     List<PurchaseResponseDTO> getPurchasesByState(String state);
+
+    Purchase getPurchaseEntityById(Long id);
 }

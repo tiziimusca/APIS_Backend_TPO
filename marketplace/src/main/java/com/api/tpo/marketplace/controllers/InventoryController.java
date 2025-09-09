@@ -67,7 +67,16 @@ public class InventoryController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<InventoryResponseDTO>> getAllInventories(Pageable pageable) {
+    public ResponseEntity<Page<InventoryResponseDTO>> getAllInventories(Pageable pageable,
+            @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        if (!roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         return ResponseEntity.ok(inventoryService.getAllInventories(pageable));
     }
 

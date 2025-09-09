@@ -14,11 +14,14 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.api.tpo.marketplace.controllers.config.JwtService;
 import com.api.tpo.marketplace.entity.dto.ProductRequestDTO;
 import com.api.tpo.marketplace.entity.dto.ProductResponseDTO;
+import com.api.tpo.marketplace.service.Interfaces.InventoryService;
 import com.api.tpo.marketplace.service.Interfaces.ProductService;
 
 import lombok.RequiredArgsConstructor;
@@ -31,6 +34,12 @@ public class ProductController {
     @Autowired
     private final ProductService productService;
 
+    @Autowired
+    private final InventoryService inventoryService;
+
+    @Autowired
+    private final JwtService jwtService;
+
     @PostMapping
     public ResponseEntity<ProductResponseDTO> createProduct(@RequestBody ProductRequestDTO dto) {
         ProductResponseDTO producto = productService.createProduct(dto);
@@ -38,7 +47,18 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductResponseDTO> getProductById(@PathVariable Long id) {
+    public ResponseEntity<ProductResponseDTO> getProductById(@PathVariable Long id,
+    @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        boolean isOwner = inventoryService.userOwnsProduct(id, userIdFromToken);
+        if (!isOwner && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         ProductResponseDTO dto = productService.getProductById(id);
         if (dto != null) {
             return ResponseEntity.ok(dto);
@@ -53,7 +73,17 @@ public class ProductController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ProductResponseDTO> updateProduct(@PathVariable Long id,
-            @RequestBody ProductRequestDTO producto) {
+            @RequestBody ProductRequestDTO producto,
+    @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        boolean isOwner = inventoryService.userOwnsProduct(id, userIdFromToken);
+        if (!isOwner && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
         ProductResponseDTO updated = productService.updateProduct(id, producto);
         if (updated != null) {
             return ResponseEntity.ok(updated);
@@ -62,7 +92,17 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id,
+    @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        boolean isOwner = inventoryService.userOwnsProduct(id, userIdFromToken);
+        if (!isOwner && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
         productService.deleteProduct(id);
         return ResponseEntity.noContent().build();
     }

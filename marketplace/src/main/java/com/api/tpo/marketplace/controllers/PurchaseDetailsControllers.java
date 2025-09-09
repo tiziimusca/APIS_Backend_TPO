@@ -15,11 +15,13 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.api.tpo.marketplace.entity.PurchaseDetail;
 import com.api.tpo.marketplace.entity.dto.PurchaseDetailRequestDTO;
 import com.api.tpo.marketplace.entity.dto.PurchaseDetailResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.PurchaseDetailsService;
-
+import com.api.tpo.marketplace.controllers.config.JwtService;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 @RestController
 @RequestMapping("/purchase-details")
@@ -27,6 +29,9 @@ public class PurchaseDetailsControllers {
 
     @Autowired
     private PurchaseDetailsService purchaseDetailsService;
+
+    @Autowired
+    private JwtService jwtService;
 
     @PostMapping
     public ResponseEntity<PurchaseDetailResponseDTO> createPurchaseDetail(
@@ -36,7 +41,23 @@ public class PurchaseDetailsControllers {
     }
 
     @GetMapping("{id}")
-    public ResponseEntity<PurchaseDetailResponseDTO> getPurchaseDetail(@PathVariable Long id) {
+    public ResponseEntity<PurchaseDetailResponseDTO> getPurchaseDetail(@PathVariable Long id,
+        @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        PurchaseDetail purchaseDetailEnt = purchaseDetailsService.getPurchaseDetailEntityById(id);
+        if (purchaseDetailEnt == null || purchaseDetailEnt.getPurchase() == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Long userId = purchaseDetailEnt.getPurchase().getBuyer().getUserId();
+        if (userId!=userIdFromToken && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        
         PurchaseDetailResponseDTO purchaseDetail = purchaseDetailsService.getPurchaseDetailById(id);
         if (purchaseDetail != null) {
             return ResponseEntity.ok(purchaseDetail);
@@ -51,7 +72,23 @@ public class PurchaseDetailsControllers {
 
     @PutMapping("/{id}")
     public ResponseEntity<PurchaseDetailResponseDTO> updatePurchaseDetail(@PathVariable Long id,
-            @RequestBody PurchaseDetailRequestDTO purchaseDetail) {
+            @RequestBody PurchaseDetailRequestDTO purchaseDetail,
+            @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        PurchaseDetail purchaseDetailEnt = purchaseDetailsService.getPurchaseDetailEntityById(id);
+        if (purchaseDetailEnt == null || purchaseDetailEnt.getPurchase() == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Long userId = purchaseDetailEnt.getPurchase().getBuyer().getUserId();
+        if (userId!=userIdFromToken && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        
         PurchaseDetailResponseDTO updated = purchaseDetailsService.updatePurchaseDetail(id, purchaseDetail);
         if (updated != null) {
             return ResponseEntity.ok(updated);
@@ -60,7 +97,23 @@ public class PurchaseDetailsControllers {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletePurchaseDetail(@PathVariable Long id) {
+    public ResponseEntity<Void> deletePurchaseDetail(@PathVariable Long id,
+        @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        PurchaseDetail purchaseDetailEnt = purchaseDetailsService.getPurchaseDetailEntityById(id);
+        if (purchaseDetailEnt == null || purchaseDetailEnt.getPurchase() == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Long userId = purchaseDetailEnt.getPurchase().getBuyer().getUserId();
+        if (userId!=userIdFromToken && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        
         purchaseDetailsService.deletePurchaseDetail(id);
         return ResponseEntity.noContent().build();
     }

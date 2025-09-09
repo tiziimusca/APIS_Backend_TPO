@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import com.api.tpo.marketplace.entity.Publication;
 import com.api.tpo.marketplace.entity.dto.PublicationRequestDTO;
 import com.api.tpo.marketplace.entity.dto.PublicationResponseDTO;
 
@@ -31,4 +33,6 @@ public interface PublicationService {
     List<PublicationResponseDTO> getPublicationsByProductId(Long productId);
 
     List<PublicationResponseDTO> getPublicationsByOwnerId(Long ownerId);
+
+    Publication getPublicationEntityById(Long id);
 }
