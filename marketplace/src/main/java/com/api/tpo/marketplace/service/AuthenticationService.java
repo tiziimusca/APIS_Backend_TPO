@@ -24,16 +24,20 @@ public class AuthenticationService {
 
         public AuthenticationResponse register(RegisterRequest request) {
                 var user = User.builder()
-                        .name(request.getName())
-                        .surname(request.getSurname())
-                        .prophilePhoto(request.getProphilePhoto())
-                        .email(request.getEmail())
-                        .password(passwordEncoder.encode(request.getPassword()))
-                        .birthDate(request.getBirthDate())
-                        .role(request.getRole())
-                        .verification(request.getVerification())
-                        .build();
-
+                                .name(request.getName())
+                                .surname(request.getSurname())
+                                .prophilePhoto(request.getProphilePhoto())
+                                .email(request.getEmail())
+                                .password(passwordEncoder.encode(request.getPassword()))
+                                .birthDate(request.getBirthDate())
+                                .role(request.getRole())
+                                .verification(request.getVerification())
+                                .build();
+                if (repository.existsByEmail(request.getEmail())) {
+                        throw new org.springframework.web.server.ResponseStatusException(
+                                        org.springframework.http.HttpStatus.BAD_REQUEST,
+                                        "Email is already registered.");
+                }
                 repository.save(user);
                 var jwtToken = jwtService.generateToken(user);
                 return AuthenticationResponse.builder()
@@ -49,7 +53,8 @@ public class AuthenticationService {
 
                 var user = repository.findByEmail(request.getEmail())
                                 .orElseThrow();
-                var jwtToken = jwtService.generateToken(user);                return AuthenticationResponse.builder()
+                var jwtToken = jwtService.generateToken(user);
+                return AuthenticationResponse.builder()
                                 .accessToken(jwtToken)
                                 .build();
         }

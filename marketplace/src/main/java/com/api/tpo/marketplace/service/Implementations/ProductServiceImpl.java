@@ -147,8 +147,8 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<ProductResponseDTO> getProductsByCreationDate(LocalDate creationDate) {
-        List<Product> products = productRepository.findByCreationDate(creationDate);
+    public List<ProductResponseDTO> getProductsByCreationDateBetween(LocalDate startDate, LocalDate endDate) {
+        List<Product> products = productRepository.findByCreationDateBetween(startDate, endDate);
         return products.stream()
                 .map(this::mapToResponse)
                 .toList();

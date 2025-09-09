@@ -32,7 +32,7 @@ public interface ProductService {
 
     List<ProductResponseDTO> getProductsByTechnic(String technic);
 
-    List<ProductResponseDTO> getProductsByCreationDate(LocalDate creationDate);
+    List<ProductResponseDTO> getProductsByCreationDateBetween(LocalDate startDate, LocalDate endDate);
 
     List<ProductResponseDTO> getProductsByPictureState(String pictureState);
 }
