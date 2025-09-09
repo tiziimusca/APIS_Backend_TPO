@@ -89,12 +89,12 @@ public class SecurityConfig {
                                                 .requestMatchers(HttpMethod.DELETE, "/authors/**")
                                                 .hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
                                                 // VERIFICATION
-                                                .requestMatchers(HttpMethod.GET, "/verification/**").authenticated()
-                                                .requestMatchers(HttpMethod.POST, "/verification/**")
+                                                .requestMatchers(HttpMethod.GET, "/verifications/**").authenticated()
+                                                .requestMatchers(HttpMethod.POST, "/verifications/**")
                                                 .hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
-                                                .requestMatchers(HttpMethod.PUT, "/verification/**")
+                                                .requestMatchers(HttpMethod.PUT, "/verifications/**")
                                                 .hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
-                                                .requestMatchers(HttpMethod.DELETE, "/verification/**")
+                                                .requestMatchers(HttpMethod.DELETE, "/verifications/**")
                                                 .hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
                                                 // PRODUCTS
                                                 .requestMatchers("/products/**")
