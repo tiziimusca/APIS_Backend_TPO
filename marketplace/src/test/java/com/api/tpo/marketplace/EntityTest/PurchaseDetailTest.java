@@ -1,4 +1,4 @@
-package com.api.tpo.marketplace;
+package com.api.tpo.marketplace.EntityTest;
 
 
 import static org.junit.jupiter.api.Assertions.*;
