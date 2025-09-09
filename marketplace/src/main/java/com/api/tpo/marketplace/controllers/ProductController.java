@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.api.tpo.marketplace.controllers.config.JwtService;
@@ -140,9 +141,11 @@ public class ProductController {
         return ResponseEntity.ok(products);
     }
 
-    @GetMapping("/search/creationDate/{creationDate}")
-    public ResponseEntity<List<ProductResponseDTO>> getProductsByCreationDate(@PathVariable String creationDate) {
-        List<ProductResponseDTO> products = productService.getProductsByCreationDate(LocalDate.parse(creationDate));
+    @GetMapping("/search/creationDate")
+    public ResponseEntity<List<ProductResponseDTO>> getProductsByCreationDate(@RequestParam String startDate,
+            @RequestParam String endDate) {
+        List<ProductResponseDTO> products = productService.getProductsByCreationDateBetween(LocalDate.parse(startDate),
+                LocalDate.parse(endDate));
         return ResponseEntity.ok(products);
     }
 
