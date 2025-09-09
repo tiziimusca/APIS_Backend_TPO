@@ -16,7 +16,9 @@ import com.api.tpo.marketplace.entity.dto.ProductResponseDTO;
 import com.api.tpo.marketplace.exceptions.ResourceNotFoundException;
 import com.api.tpo.marketplace.repository.AuthorRepository;
 import com.api.tpo.marketplace.repository.ProductRepository;
+import com.api.tpo.marketplace.repository.ImageRepository;
 import com.api.tpo.marketplace.service.Interfaces.ProductService;
+import com.api.tpo.marketplace.entity.Image;
 
 import lombok.RequiredArgsConstructor;
 
@@ -26,6 +28,7 @@ public class ProductServiceImpl implements ProductService {
 
     private final ProductRepository productRepository;
     private final AuthorRepository authorRepository;
+    private final ImageRepository imageRepository;
 
     @Override
     public ProductResponseDTO createProduct(ProductRequestDTO dto) {
@@ -56,6 +59,11 @@ public class ProductServiceImpl implements ProductService {
         dto.setCreationDate(product.getCreationDate());
         dto.setTechnic(product.getTechnic());
         dto.setPictureState(product.getPictureState());
+        // Obtener las URLs de las imágenes asociadas
+        List<String> imageUrls = product.getImages() != null ?
+            product.getImages().stream().map(Image::getImageUrl).toList() :
+            imageRepository.findByProduct(product).stream().map(Image::getImageUrl).toList();
+        dto.setImageUrls(imageUrls);
         return dto;
     }
 
