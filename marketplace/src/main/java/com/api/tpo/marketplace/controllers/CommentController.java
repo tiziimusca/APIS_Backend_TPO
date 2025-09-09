@@ -63,18 +63,16 @@ public class CommentController {
         Long userIdFromToken = jwtService.extractUserId(jwt);
         String roleFromToken = jwtService.extractUserRole(jwt);
 
+        Comment existingComment = commentService.getCommentEntityById(id);
+        if (existingComment == null) {
+            return ResponseEntity.notFound().build();
+        }
 
-    Comment existingComment = commentService.getCommentEntityById(id);
-    if (existingComment == null) {
-        return ResponseEntity.notFound().build();
-    }
+        Long commentOwnerId = existingComment.getUser().getUserId();
 
-    Long commentOwnerId = existingComment.getUser().getUserId(); // o como lo tengas modelado
-
-    if (!commentOwnerId.equals(userIdFromToken) && !roleFromToken.equals("ADMIN")) {
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-    }
-
+        if (!commentOwnerId.equals(userIdFromToken) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
 
         CommentResponseDTO updated = commentService.updateComment(id, dto);
         if (updated != null) {

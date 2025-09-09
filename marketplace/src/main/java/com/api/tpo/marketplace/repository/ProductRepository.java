@@ -13,7 +13,6 @@ import com.api.tpo.marketplace.entity.Product;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
-   // Repository methods for Author entity
 
    @Query("""
          SELECT p FROM Product p

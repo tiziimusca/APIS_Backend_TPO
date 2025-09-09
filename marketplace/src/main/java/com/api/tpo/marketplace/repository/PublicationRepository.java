@@ -11,7 +11,6 @@ import com.api.tpo.marketplace.entity.Publication;
 
 @Repository
 public interface PublicationRepository extends JpaRepository<Publication, Long> {
-  // Custom query methods can be defined here
   List<Publication> findByStateTrue();
 
   List<Publication> findByPublicationType(String publicationType);

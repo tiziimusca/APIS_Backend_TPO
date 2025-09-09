@@ -7,5 +7,4 @@ import com.api.tpo.marketplace.entity.Verification;
 
 @Repository
 public interface VerificationRepository extends JpaRepository<Verification, Long> {
-    // Repository methods for Author entity
 }

@@ -28,8 +28,6 @@ public interface PublicationService {
 
     List<PublicationResponseDTO> getPublicationByDiscount(int discount);
 
-    // Long getOwnerIdByPublication(Long publicationId);
-
     List<PublicationResponseDTO> getPublicationsByProductId(Long productId);
 
     List<PublicationResponseDTO> getPublicationsByOwnerId(Long ownerId);
