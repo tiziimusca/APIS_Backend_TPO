@@ -104,7 +104,6 @@ public class AuthorServiceImpl implements AuthorService {
         return author != null ? mapToResponse(author) : null;
     }
 
-    // 🔑 Mapper: Entity → ResponseDTO
     private AuthorResponseDTO mapToResponse(Author author) {
         AuthorResponseDTO dto = new AuthorResponseDTO();
         dto.setId(author.getId());
@@ -120,5 +119,11 @@ public class AuthorServiceImpl implements AuthorService {
             dto.setProductNames(productNames);
         }
         return dto;
+    }
+
+    public List<AuthorResponseDTO> getAuthorsByNationality(String nationality) {
+        return authorRepository.findByNationalityAllIgnoreCase(nationality).stream()
+                .map(this::mapToResponse)
+                .toList();
     }
 }

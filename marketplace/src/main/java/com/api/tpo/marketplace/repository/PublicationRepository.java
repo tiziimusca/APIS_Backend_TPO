@@ -11,16 +11,23 @@ import com.api.tpo.marketplace.entity.Publication;
 
 @Repository
 public interface PublicationRepository extends JpaRepository<Publication, Long> {
-    // Custom query methods can be defined here
-    List<Publication> findByStateTrue();
+  // Custom query methods can be defined here
+  List<Publication> findByStateTrue();
 
-    List<Publication> findByPublicationType(String publicationType);
+  List<Publication> findByPublicationType(String publicationType);
 
-    List<Publication> findByPriceBetween(Double minPrice, Double maxPrice);
+  List<Publication> findByPriceBetween(Double minPrice, Double maxPrice);
 
-    List<Publication> findByDiscount(int discount);
+  List<Publication> findByDiscount(int discount);
 
-  //  @Query("SELECT p.product.inventory.user.userId FROM Publication p WHERE p.id = :publicationId")
-   // Long findOwnerIdByPublicationId(@Param("publicationId") Long publicationId);
+  // @Query("SELECT p.product.inventory.user.userId FROM Publication p WHERE p.id
+  // = :publicationId")
+  // Long findOwnerIdByPublicationId(@Param("publicationId") Long publicationId);
+  List<Publication> findByProductProductId(Long productId);
 
+  @Query("SELECT pub FROM Publication pub " +
+      "JOIN pub.product prod " +
+      "JOIN Inventory inv ON inv.product.id = prod.id " +
+      "WHERE inv.user.id = :userId")
+  List<Publication> findByUserIdFromInventory(@Param("userId") Long userId);
 }

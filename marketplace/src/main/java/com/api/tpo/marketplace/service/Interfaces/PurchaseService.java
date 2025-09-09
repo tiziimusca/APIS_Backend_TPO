@@ -15,4 +15,8 @@ public interface PurchaseService {
     PurchaseResponseDTO updatePurchase(Long id, PurchaseRequestDTO purchase);
 
     void deletePurchase(Long id);
+
+    List<PurchaseResponseDTO> getPurchasesByUserId(Long userId);
+
+    List<PurchaseResponseDTO> getPurchasesByState(String state);
 }

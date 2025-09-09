@@ -46,7 +46,8 @@ public class PurchaseController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<PurchaseResponseDTO> updatePurchase(@PathVariable Long id, @RequestBody PurchaseRequestDTO dto) {
+    public ResponseEntity<PurchaseResponseDTO> updatePurchase(@PathVariable Long id,
+            @RequestBody PurchaseRequestDTO dto) {
         PurchaseResponseDTO updatedPurchase = purchaseService.updatePurchase(id, dto);
         if (updatedPurchase != null) {
             return ResponseEntity.ok(updatedPurchase);
@@ -58,5 +59,23 @@ public class PurchaseController {
     public ResponseEntity<Void> deletePurchase(@PathVariable Long id) {
         purchaseService.deletePurchase(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<PurchaseResponseDTO>> getPurchasesByUserId(@PathVariable Long userId) {
+        List<PurchaseResponseDTO> purchases = purchaseService.getPurchasesByUserId(userId);
+        if (purchases != null && !purchases.isEmpty()) {
+            return ResponseEntity.ok(purchases);
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping("/state/{state}")
+    public ResponseEntity<List<PurchaseResponseDTO>> getPurchasesByState(@PathVariable String state) {
+        List<PurchaseResponseDTO> purchases = purchaseService.getPurchasesByState(state);
+        if (purchases != null && !purchases.isEmpty()) {
+            return ResponseEntity.ok(purchases);
+        }
+        return ResponseEntity.notFound().build();
     }
 }

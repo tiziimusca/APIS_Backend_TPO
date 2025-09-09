@@ -19,34 +19,40 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDTO createUser(UserRequestDTO dto) {
-        User user = new User();
-        user.setName(dto.getName());
-        user.setSurname(dto.getSurname());
-        user.setProphilePhoto(dto.getProphilePhoto());
-        user.setEmail(dto.getEmail());
-        user.setPassword(dto.getPassword()); // encriptar con BCrypt
-        user.setBirthDate(dto.getBirthDate());
-        user.setRole(dto.getRole());
-        user.setVerification(dto.getVerification());
+        try {
+            User user = new User();
+            user.setName(dto.getName());
+            user.setSurname(dto.getSurname());
+            user.setProphilePhoto(dto.getProphilePhoto());
+            user.setEmail(dto.getEmail());
+            user.setPassword(dto.getPassword()); // encriptar con BCrypt
+            user.setBirthDate(dto.getBirthDate());
+            user.setRole(dto.getRole());
+            user.setVerification(dto.getVerification());
 
-        if (userRepository.existsByEmail(dto.getEmail())) {
+            if (userRepository.existsByEmail(dto.getEmail())) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST,
+                        "Email is already registered.");
+            }
+
+            if (dto.getBirthDate() != null) {
+                java.time.LocalDate today = java.time.LocalDate.now();
+                java.time.Period age = java.time.Period.between(dto.getBirthDate(), today);
+                if (age.getYears() < 18) {
+                    throw new org.springframework.web.server.ResponseStatusException(
+                            org.springframework.http.HttpStatus.BAD_REQUEST,
+                            "User must be at least 18 years old.");
+                }
+            }
+
+            User saved = userRepository.save(user);
+            return mapToResponse(saved);
+        } catch (org.springframework.dao.DataIntegrityViolationException ex) {
             throw new org.springframework.web.server.ResponseStatusException(
                     org.springframework.http.HttpStatus.BAD_REQUEST,
                     "Email is already registered.");
         }
-
-        if (dto.getBirthDate() != null) {
-            java.time.LocalDate today = java.time.LocalDate.now();
-            java.time.Period age = java.time.Period.between(dto.getBirthDate(), today);
-            if (age.getYears() < 18) {
-                throw new org.springframework.web.server.ResponseStatusException(
-                        org.springframework.http.HttpStatus.BAD_REQUEST,
-                        "User must be at least 18 years old.");
-            }
-        }
-
-        User saved = userRepository.save(user);
-        return mapToResponse(saved);
     }
 
     @Override

@@ -63,11 +63,20 @@ public class AuthorController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/{name}")
+    @GetMapping("/name/{name}")
     public ResponseEntity<AuthorResponseDTO> getAuthorByName(@PathVariable String name) {
         AuthorResponseDTO dto = authorService.getAuthorByName(name);
         if (dto != null) {
             return ResponseEntity.ok(dto);
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping("/nationality/{nationality}")
+    public ResponseEntity<List<AuthorResponseDTO>> getAuthorsByNationality(@PathVariable String nationality) {
+        List<AuthorResponseDTO> authors = authorService.getAuthorsByNationality(nationality);
+        if (authors != null && !authors.isEmpty()) {
+            return ResponseEntity.ok(authors);
         }
         return ResponseEntity.notFound().build();
     }

@@ -152,8 +152,22 @@ public class PublicationServiceImpl implements PublicationService {
                 .toList();
     }
 
-  //  @Override
-   // public Long getOwnerIdByPublication(Long publicationId) {
-    //    return publicationRepository.findOwnerIdByPublicationId(publicationId);
-   // }
+    // @Override
+    // public Long getOwnerIdByPublication(Long publicationId) {
+    // return publicationRepository.findOwnerIdByPublicationId(publicationId);
+    // }
+
+    @Override
+    public List<PublicationResponseDTO> getPublicationsByProductId(Long productId) {
+        return publicationRepository.findByProductProductId(productId).stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public List<PublicationResponseDTO> getPublicationsByOwnerId(Long ownerId) {
+        return publicationRepository.findByUserIdFromInventory(ownerId).stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
 }

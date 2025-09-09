@@ -38,9 +38,9 @@ public class UserController {
 
     @GetMapping("/{id}")
     public ResponseEntity<UserResponseDTO> getUserById(@PathVariable Long id,
-    @RequestHeader("Authorization") String token) {
-        
-    String jwt = token.replace("Bearer ", "");
+            @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
         Long userIdFromToken = jwtService.extractUserId(jwt);
         String roleFromToken = jwtService.extractUserRole(jwt);
 
@@ -48,9 +48,6 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
-    if (!userIdFromToken.equals(id) && !roleFromToken.equals("ADMIN")) {
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-    }
         UserResponseDTO dto = userService.getUserById(id);
         if (dto != null) {
             return ResponseEntity.ok(dto);
@@ -68,8 +65,7 @@ public class UserController {
     public ResponseEntity<UserResponseDTO> updateUser(
             @PathVariable Long id,
             @RequestBody UserRequestDTO dto,
-            @RequestHeader("Authorization") String token
-    ) {
+            @RequestHeader("Authorization") String token) {
         String jwt = token.replace("Bearer ", "");
         Long userIdFromToken = jwtService.extractUserId(jwt);
         String roleFromToken = jwtService.extractUserRole(jwt);
@@ -88,8 +84,7 @@ public class UserController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(
             @PathVariable Long id,
-            @RequestHeader("Authorization") String token
-    ) {
+            @RequestHeader("Authorization") String token) {
         String jwt = token.replace("Bearer ", "");
         Long userIdFromToken = jwtService.extractUserId(jwt);
         String roleFromToken = jwtService.extractUserRole(jwt);

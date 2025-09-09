@@ -77,4 +77,9 @@ public class FavouriteServiceImpl implements FavouriteService {
         return dto;
     }
 
+    public List<FavouriteResponseDTO> getFavouritesByUserId(Long userId) {
+        return favouriteRepository.findByUserUserId(userId).stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
 }

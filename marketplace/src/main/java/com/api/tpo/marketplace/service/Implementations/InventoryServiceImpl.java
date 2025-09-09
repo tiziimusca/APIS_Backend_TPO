@@ -111,4 +111,23 @@ public class InventoryServiceImpl implements InventoryService {
 
         return dto;
     }
+
+    public List<InventoryResponseDTO> getInventoriesByUserId(Long userId) {
+        return inventoryRepository.findByUserUserId(userId).stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    public List<InventoryResponseDTO> findAllByOrderByStockAsc() {
+        return inventoryRepository.findAllByOrderByStockAsc().stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    public List<InventoryResponseDTO> findAllByOrderByStockDesc() {
+        return inventoryRepository.findAllByOrderByStockDesc().stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
 }

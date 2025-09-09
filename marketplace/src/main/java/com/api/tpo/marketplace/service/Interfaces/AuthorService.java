@@ -18,4 +18,5 @@ public interface AuthorService {
 
     AuthorResponseDTO getAuthorByName(String name);
 
+    List<AuthorResponseDTO> getAuthorsByNationality(String nationality);
 }

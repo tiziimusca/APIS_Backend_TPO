@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.api.tpo.marketplace.controllers.config.JwtService;
 import com.api.tpo.marketplace.entity.dto.FavouriteRequestDTO;
 import com.api.tpo.marketplace.entity.dto.FavouriteResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.FavouriteService;
@@ -24,6 +25,9 @@ public class FavouriteController {
 
     @Autowired
     private FavouriteService favouriteService;
+
+    @Autowired
+    private JwtService jwtService;
 
     @PostMapping
     public ResponseEntity<FavouriteResponseDTO> createImage(@RequestBody FavouriteRequestDTO dto) {
@@ -51,4 +55,12 @@ public class FavouriteController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<FavouriteResponseDTO>> getFavouritesByUserId(@PathVariable Long userId) {
+        List<FavouriteResponseDTO> favourites = favouriteService.getFavouritesByUserId(userId);
+        if (favourites != null && !favourites.isEmpty()) {
+            return ResponseEntity.ok(favourites);
+        }
+        return ResponseEntity.notFound().build();
+    }
 }

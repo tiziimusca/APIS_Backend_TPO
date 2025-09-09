@@ -61,4 +61,32 @@ public class InventoryController {
         inventoryService.deleteInventory(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<InventoryResponseDTO>> getInventoriesByUserId(@PathVariable Long userId) {
+        List<InventoryResponseDTO> inventories = inventoryService.getInventoriesByUserId(userId);
+        if (inventories != null && !inventories.isEmpty()) {
+            return ResponseEntity.ok(inventories);
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping("/stock/asc")
+    public ResponseEntity<List<InventoryResponseDTO>> getInventoriesByStockAsc() {
+        List<InventoryResponseDTO> inventories = inventoryService.findAllByOrderByStockAsc();
+        if (inventories != null && !inventories.isEmpty()) {
+            return ResponseEntity.ok(inventories);
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping("/stock/desc")
+    public ResponseEntity<List<InventoryResponseDTO>> getInventoriesByStockDesc() {
+        List<InventoryResponseDTO> inventories = inventoryService.findAllByOrderByStockDesc();
+        if (inventories != null && !inventories.isEmpty()) {
+            return ResponseEntity.ok(inventories);
+        }
+        return ResponseEntity.notFound().build();
+    }
+
 }

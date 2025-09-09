@@ -17,4 +17,9 @@ public interface InventoryService {
 
     void deleteInventory(Long id);
 
+    List<InventoryResponseDTO> getInventoriesByUserId(Long userId);
+
+    List<InventoryResponseDTO> findAllByOrderByStockAsc();
+
+    List<InventoryResponseDTO> findAllByOrderByStockDesc();
 }

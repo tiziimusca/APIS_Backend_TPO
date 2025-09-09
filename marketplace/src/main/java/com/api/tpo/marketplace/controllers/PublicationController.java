@@ -69,11 +69,11 @@ public class PublicationController {
         Long userIdFromToken = jwtService.extractUserId(jwt);
         String roleFromToken = jwtService.extractUserRole(jwt);
 
-        //Long ownerId = publicationService.getOwnerIdByPublication(id);
+        // Long ownerId = publicationService.getOwnerIdByPublication(id);
 
-        //if (!userIdFromToken.equals(ownerId) && !roleFromToken.equals("ADMIN")) {
-        //    return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-        //}
+        // if (!userIdFromToken.equals(ownerId) && !roleFromToken.equals("ADMIN")) {
+        // return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        // }
 
         PublicationResponseDTO updated = publicationService.updatePublication(id, dto);
         return ResponseEntity.ok(updated);
@@ -92,12 +92,11 @@ public class PublicationController {
             return ResponseEntity.notFound().build();
         }
 
-      //  Long ownerId = publicationService.getOwnerIdByPublication(id);
+        // Long ownerId = publicationService.getOwnerIdByPublication(id);
 
-       // if (!userIdFromToken.equals(ownerId) && !roleFromToken.equals("ADMIN")) {
-       //     return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-       // }
-
+        // if (!userIdFromToken.equals(ownerId) && !roleFromToken.equals("ADMIN")) {
+        // return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        // }
 
         publicationService.deletePublication(id);
         return ResponseEntity.noContent().build();
@@ -126,4 +125,13 @@ public class PublicationController {
         return ResponseEntity.ok(publicationService.getPublicationByDiscount(discount));
     }
 
+    @GetMapping("/product/{productId}")
+    public ResponseEntity<List<PublicationResponseDTO>> getPublicationsByProductId(@PathVariable Long productId) {
+        return ResponseEntity.ok(publicationService.getPublicationsByProductId(productId));
+    }
+
+    @GetMapping("/owner/{ownerId}")
+    public ResponseEntity<List<PublicationResponseDTO>> getPublicationsByOwnerId(@PathVariable Long ownerId) {
+        return ResponseEntity.ok(publicationService.getPublicationsByOwnerId(ownerId));
+    }
 }

@@ -121,4 +121,16 @@ public class PurchaseServiceImpl implements PurchaseService {
 
         return dto;
     }
+
+    public List<PurchaseResponseDTO> getPurchasesByUserId(Long userId) {
+        return purchaseRepository.findByBuyerUserId(userId).stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    public List<PurchaseResponseDTO> getPurchasesByState(String state) {
+        return purchaseRepository.findByPurchaseState(state).stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
 }

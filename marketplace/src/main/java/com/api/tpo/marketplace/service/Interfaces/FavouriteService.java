@@ -13,4 +13,6 @@ public interface FavouriteService {
     List<FavouriteResponseDTO> getAllFavourites();
 
     void deleteFavourite(Long id);
+
+    List<FavouriteResponseDTO> getFavouritesByUserId(Long userId);
 }
