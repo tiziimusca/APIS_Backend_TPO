@@ -2,6 +2,8 @@ package com.api.tpo.marketplace.controllers;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -43,8 +45,8 @@ public class PurchaseDetailsControllers {
     }
 
     @GetMapping
-    public ResponseEntity<List<PurchaseDetailResponseDTO>> getAllPurchaseDetails() {
-        return ResponseEntity.ok(purchaseDetailsService.getAllPurchaseDetails());
+    public ResponseEntity<Page<PurchaseDetailResponseDTO>> getAllPurchaseDetails(Pageable pageable) {
+        return ResponseEntity.ok(purchaseDetailsService.getAllPurchaseDetails(pageable));
     }
 
     @PutMapping("/{id}")

@@ -1,6 +1,7 @@
 package com.api.tpo.marketplace.service.Interfaces;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import com.api.tpo.marketplace.entity.dto.CommentRequestDTO;
 import com.api.tpo.marketplace.entity.dto.CommentResponseDTO;
@@ -11,7 +12,7 @@ public interface CommentService {
 
     CommentResponseDTO getCommentById(Long id);
 
-    List<CommentResponseDTO> getAllComments();
+    Page<CommentResponseDTO> getAllComments(Pageable pageable);
 
     CommentResponseDTO updateComment(Long id, CommentRequestDTO comment);
 

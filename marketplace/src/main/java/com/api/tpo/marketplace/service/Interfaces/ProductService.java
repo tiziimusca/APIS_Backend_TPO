@@ -3,6 +3,8 @@ package com.api.tpo.marketplace.service.Interfaces;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.api.tpo.marketplace.entity.Product;
 import com.api.tpo.marketplace.entity.dto.ProductRequestDTO;
 import com.api.tpo.marketplace.entity.dto.ProductResponseDTO;
@@ -12,7 +14,7 @@ public interface ProductService {
 
     ProductResponseDTO getProductById(Long id);
 
-    List<ProductResponseDTO> getAllProducts();
+    Page<ProductResponseDTO> getAllProducts(Pageable pageable);
 
     ProductResponseDTO updateProduct(Long id, ProductRequestDTO product);
 

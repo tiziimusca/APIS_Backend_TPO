@@ -2,6 +2,8 @@ package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.api.tpo.marketplace.entity.dto.InventoryRequestDTO;
 import com.api.tpo.marketplace.entity.dto.InventoryResponseDTO;
 
@@ -11,7 +13,7 @@ public interface InventoryService {
 
     InventoryResponseDTO getInventoryById(Long id);
 
-    List<InventoryResponseDTO> getAllInventories();
+    Page<InventoryResponseDTO> getAllInventories(Pageable pageable);
 
     InventoryResponseDTO updateInventory(Long id, InventoryRequestDTO dto);
 

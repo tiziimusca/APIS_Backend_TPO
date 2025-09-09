@@ -3,6 +3,8 @@ package com.api.tpo.marketplace.service.Implementations;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -64,10 +66,8 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<ProductResponseDTO> getAllProducts() {
-        return productRepository.findAll().stream()
-                .map(this::mapToResponse)
-                .toList();
+    public Page<ProductResponseDTO> getAllProducts(Pageable pageable) {
+        return productRepository.findAll(pageable).map(this::mapToResponse);
     }
 
     @Override
@@ -116,7 +116,7 @@ public class ProductServiceImpl implements ProductService {
         return products.stream()
                 .map(this::mapToResponse)
                 .toList();
-    } 
+    }
 
     @Override
     public List<ProductResponseDTO> getProductsByAuthor(String author) {

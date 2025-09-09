@@ -2,6 +2,8 @@ package com.api.tpo.marketplace.controllers;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -46,8 +48,8 @@ public class ImageController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ImageResponseDTO>> getAllImages() {
-        List<ImageResponseDTO> images = imageService.getAllImages();
+    public ResponseEntity<Page<ImageResponseDTO>> getAllImages(Pageable pageable) {
+        Page<ImageResponseDTO> images = imageService.getAllImages(pageable);
         return ResponseEntity.ok(images);
     }
 

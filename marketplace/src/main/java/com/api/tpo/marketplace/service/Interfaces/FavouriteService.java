@@ -2,6 +2,8 @@ package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.api.tpo.marketplace.entity.dto.FavouriteRequestDTO;
 import com.api.tpo.marketplace.entity.dto.FavouriteResponseDTO;
 
@@ -10,7 +12,7 @@ public interface FavouriteService {
 
     FavouriteResponseDTO getFavouriteById(Long id);
 
-    List<FavouriteResponseDTO> getAllFavourites();
+    Page<FavouriteResponseDTO> getAllFavourites(Pageable pageable);
 
     void deleteFavourite(Long id);
 

@@ -2,6 +2,8 @@ package com.api.tpo.marketplace.service.Interfaces;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.api.tpo.marketplace.entity.dto.PublicationRequestDTO;
 import com.api.tpo.marketplace.entity.dto.PublicationResponseDTO;
 
@@ -10,7 +12,7 @@ public interface PublicationService {
 
     PublicationResponseDTO getPublicationById(Long id);
 
-    List<PublicationResponseDTO> getAllPublications();
+    Page<PublicationResponseDTO> getAllPublications(Pageable pageable);
 
     PublicationResponseDTO updatePublication(Long id, PublicationRequestDTO dto);
 

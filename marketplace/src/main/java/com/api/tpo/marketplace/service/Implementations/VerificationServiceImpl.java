@@ -1,7 +1,7 @@
 package com.api.tpo.marketplace.service.Implementations;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -70,10 +70,8 @@ public class VerificationServiceImpl implements VerificationService {
     }
 
     @Override
-    public List<VerificationResponseDTO> getAllVerifications() {
-        return verificationRepository.findAll().stream()
-                .map(this::mapToResponse)
-                .toList();
+    public Page<VerificationResponseDTO> getAllVerifications(Pageable pageable) {
+        return verificationRepository.findAll(pageable).map(this::mapToResponse);
     }
 
     @Override

@@ -3,6 +3,8 @@ package com.api.tpo.marketplace.controllers;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,8 +47,8 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ProductResponseDTO>> getAllProducts() {
-        return ResponseEntity.ok(productService.getAllProducts());
+    public ResponseEntity<Page<ProductResponseDTO>> getAllProducts(Pageable pageable) {
+        return ResponseEntity.ok(productService.getAllProducts(pageable));
     }
 
     @PutMapping("/{id}")
@@ -92,13 +94,13 @@ public class ProductController {
         return ResponseEntity.ok(products);
     }
 
-    @GetMapping("/search/technic/{technic}")        
+    @GetMapping("/search/technic/{technic}")
     public ResponseEntity<List<ProductResponseDTO>> getProductsByTechnic(@PathVariable String technic) {
         List<ProductResponseDTO> products = productService.getProductsByTechnic(technic);
         return ResponseEntity.ok(products);
-    }   
+    }
 
-    @GetMapping("/search/creationDate/{creationDate}")  
+    @GetMapping("/search/creationDate/{creationDate}")
     public ResponseEntity<List<ProductResponseDTO>> getProductsByCreationDate(@PathVariable String creationDate) {
         List<ProductResponseDTO> products = productService.getProductsByCreationDate(LocalDate.parse(creationDate));
         return ResponseEntity.ok(products);

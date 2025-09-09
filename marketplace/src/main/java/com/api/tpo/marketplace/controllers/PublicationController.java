@@ -2,6 +2,8 @@ package com.api.tpo.marketplace.controllers;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -56,8 +58,8 @@ public class PublicationController {
     }
 
     @GetMapping
-    public ResponseEntity<List<PublicationResponseDTO>> getAllPublications() {
-        return ResponseEntity.ok(publicationService.getAllPublications());
+    public ResponseEntity<Page<PublicationResponseDTO>> getAllPublications(Pageable pageable) {
+        return ResponseEntity.ok(publicationService.getAllPublications(pageable));
     }
 
     @PutMapping("/{id}")

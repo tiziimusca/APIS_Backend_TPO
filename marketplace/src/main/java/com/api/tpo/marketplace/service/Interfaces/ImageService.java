@@ -1,9 +1,10 @@
 package com.api.tpo.marketplace.service.Interfaces;
 
-import java.util.List;
-
 import com.api.tpo.marketplace.entity.dto.ImageRequestDTO;
 import com.api.tpo.marketplace.entity.dto.ImageResponseDTO;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.multipart.MultipartFile;
 
 public interface ImageService {
@@ -11,7 +12,7 @@ public interface ImageService {
 
     ImageResponseDTO getImageById(Long id);
 
-    List<ImageResponseDTO> getAllImages();
+    Page<ImageResponseDTO> getAllImages(Pageable pageable);
 
     ImageResponseDTO updateImage(Long id, ImageRequestDTO image);
 

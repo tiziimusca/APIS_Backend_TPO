@@ -1,7 +1,7 @@
 package com.api.tpo.marketplace.service.Implementations;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.api.tpo.marketplace.entity.PurchaseDetail;
@@ -53,10 +53,8 @@ public class PurchaseDetailsServiceImpl implements PurchaseDetailsService {
     }
 
     @Override
-    public List<PurchaseDetailResponseDTO> getAllPurchaseDetails() {
-        return purchaseDetailsRepository.findAll().stream()
-                .map(this::MapToResponse)
-                .toList();
+    public Page<PurchaseDetailResponseDTO> getAllPurchaseDetails(Pageable pageable) {
+        return purchaseDetailsRepository.findAll(pageable).map(this::MapToResponse);
     }
 
     @Override

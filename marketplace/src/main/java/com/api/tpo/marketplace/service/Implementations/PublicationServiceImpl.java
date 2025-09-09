@@ -2,6 +2,8 @@ package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -61,10 +63,8 @@ public class PublicationServiceImpl implements PublicationService {
     }
 
     @Override
-    public List<PublicationResponseDTO> getAllPublications() {
-        return publicationRepository.findAll().stream()
-                .map(this::mapToResponse)
-                .toList();
+    public Page<PublicationResponseDTO> getAllPublications(Pageable pageable) {
+        return publicationRepository.findAll(pageable).map(this::mapToResponse);
     }
 
     @Override

@@ -2,6 +2,8 @@ package com.api.tpo.marketplace.controllers;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,8 +44,8 @@ public class InventoryController {
     }
 
     @GetMapping
-    public ResponseEntity<List<InventoryResponseDTO>> getAllInventories() {
-        return ResponseEntity.ok(inventoryService.getAllInventories());
+    public ResponseEntity<Page<InventoryResponseDTO>> getAllInventories(Pageable pageable) {
+        return ResponseEntity.ok(inventoryService.getAllInventories(pageable));
     }
 
     @PutMapping("/{id}")

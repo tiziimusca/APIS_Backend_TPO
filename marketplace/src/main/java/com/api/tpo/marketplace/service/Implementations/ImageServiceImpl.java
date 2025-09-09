@@ -1,6 +1,5 @@
 package com.api.tpo.marketplace.service.Implementations;
 
-import java.util.List;
 import java.io.IOException;
 
 import org.springframework.stereotype.Service;
@@ -8,6 +7,8 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpEntity;
 
 import com.api.tpo.marketplace.entity.Image;
@@ -44,7 +45,8 @@ public class ImageServiceImpl implements ImageService {
         try {
             HttpHeaders headers = new HttpHeaders();
             headers.set(HttpHeaders.AUTHORIZATION, bearerToken);
-            headers.setContentType(MediaType.parseMediaType(file.getContentType() != null ? file.getContentType() : MediaType.APPLICATION_OCTET_STREAM_VALUE));
+            headers.setContentType(MediaType.parseMediaType(
+                    file.getContentType() != null ? file.getContentType() : MediaType.APPLICATION_OCTET_STREAM_VALUE));
             HttpEntity<byte[]> requestEntity = new HttpEntity<>(file.getBytes(), headers);
             var response = restTemplate.postForEntity(bucketUrl, requestEntity, String.class);
             if (!response.getStatusCode().is2xxSuccessful()) {
@@ -81,10 +83,8 @@ public class ImageServiceImpl implements ImageService {
     }
 
     @Override
-    public List<ImageResponseDTO> getAllImages() {
-        return imageRepository.findAll().stream()
-                .map(this::mapToResponse)
-                .toList();
+    public Page<ImageResponseDTO> getAllImages(Pageable pageable) {
+        return imageRepository.findAll(pageable).map(this::mapToResponse);
     }
 
     @Override

@@ -2,6 +2,8 @@ package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.api.tpo.marketplace.entity.Inventory;
@@ -56,10 +58,8 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Override
-    public List<InventoryResponseDTO> getAllInventories() {
-        return inventoryRepository.findAll().stream()
-                .map(this::mapToResponse)
-                .toList();
+    public Page<InventoryResponseDTO> getAllInventories(Pageable pageable) {
+        return inventoryRepository.findAll(pageable).map(this::mapToResponse);
     }
 
     @Override

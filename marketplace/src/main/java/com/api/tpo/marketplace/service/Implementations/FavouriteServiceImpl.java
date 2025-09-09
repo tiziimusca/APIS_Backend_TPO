@@ -2,6 +2,8 @@ package com.api.tpo.marketplace.service.Implementations;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.api.tpo.marketplace.entity.Favourite;
@@ -49,10 +51,8 @@ public class FavouriteServiceImpl implements FavouriteService {
     }
 
     @Override
-    public List<FavouriteResponseDTO> getAllFavourites() {
-        return favouriteRepository.findAll().stream()
-                .map(this::mapToResponse)
-                .toList();
+    public Page<FavouriteResponseDTO> getAllFavourites(Pageable pageable) {
+        return favouriteRepository.findAll(pageable).map(this::mapToResponse);
     }
 
     @Override
