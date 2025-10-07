@@ -13,6 +13,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import com.api.tpo.marketplace.entity.Role;
 
 import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
+import org.springframework.security.config.Customizer;
 
 import lombok.RequiredArgsConstructor;
 
@@ -27,6 +28,7 @@ public class SecurityConfig {
         @Bean
         public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
                 http
+                                .cors(Customizer.withDefaults())
                                 .csrf(AbstractHttpConfigurer::disable)
                                 .authorizeHttpRequests(req -> req.requestMatchers("/api/v1/auth/**").permitAll()
                                                 .requestMatchers("/error/**").permitAll()
@@ -34,8 +36,10 @@ public class SecurityConfig {
                                                                 "/swagger-ui.html")
                                                 .permitAll()
                                                 // USERS
-                                                .requestMatchers(HttpMethod.GET, "/users/**").hasAnyAuthority(Role.ADMIN.name(), Role.USER.name()) // getAll
-                                                .requestMatchers(HttpMethod.POST, "/users").hasAuthority(Role.ADMIN.name()) // crear
+                                                .requestMatchers(HttpMethod.GET, "/users/**")
+                                                .hasAnyAuthority(Role.ADMIN.name(), Role.USER.name()) // getAll
+                                                .requestMatchers(HttpMethod.POST, "/users")
+                                                .hasAuthority(Role.ADMIN.name()) // crear
                                                 .requestMatchers("/users/**").authenticated() // la verificación por rol
                                                                                               // se hace en el
                                                                                               // controller
@@ -80,14 +84,20 @@ public class SecurityConfig {
                                                 .hasAnyAuthority(Role.ADMIN.name())
                                                 // AUTHORS
                                                 .requestMatchers(HttpMethod.GET, "/authors/**").permitAll()
-                                                .requestMatchers(HttpMethod.POST, "/authors/**").hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
-                                                .requestMatchers(HttpMethod.PUT, "/authors/**").hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
-                                                .requestMatchers(HttpMethod.DELETE, "/authors/**").hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
+                                                .requestMatchers(HttpMethod.POST, "/authors/**")
+                                                .hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
+                                                .requestMatchers(HttpMethod.PUT, "/authors/**")
+                                                .hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
+                                                .requestMatchers(HttpMethod.DELETE, "/authors/**")
+                                                .hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
                                                 // IMAGES
                                                 .requestMatchers(HttpMethod.GET, "/images/**").permitAll()
-                                                .requestMatchers(HttpMethod.POST, "/images/**").hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
-                                                .requestMatchers(HttpMethod.DELETE, "/images/**").hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
-                                                .requestMatchers(HttpMethod.PUT, "/images/**").hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
+                                                .requestMatchers(HttpMethod.POST, "/images/**")
+                                                .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
+                                                .requestMatchers(HttpMethod.DELETE, "/images/**")
+                                                .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
+                                                .requestMatchers(HttpMethod.PUT, "/images/**")
+                                                .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
 
                                                 // VERIFICATION
                                                 .requestMatchers(HttpMethod.GET, "/verifications/**").authenticated()
@@ -99,9 +109,12 @@ public class SecurityConfig {
                                                 .hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
                                                 // PRODUCTS
                                                 .requestMatchers(HttpMethod.GET, "/products/**").permitAll()
-                                                .requestMatchers(HttpMethod.POST, "/products/**").hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
-                                                .requestMatchers(HttpMethod.PUT, "/products/**").hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
-                                                .requestMatchers(HttpMethod.DELETE, "/products/**").hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
+                                                .requestMatchers(HttpMethod.POST, "/products/**")
+                                                .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
+                                                .requestMatchers(HttpMethod.PUT, "/products/**")
+                                                .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
+                                                .requestMatchers(HttpMethod.DELETE, "/products/**")
+                                                .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
                                                 // PURCHASE
                                                 .requestMatchers("/purchases/**")
                                                 .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name()) // solo pueden los

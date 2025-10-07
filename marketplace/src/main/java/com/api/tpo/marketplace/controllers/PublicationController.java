@@ -32,13 +32,11 @@ public class PublicationController {
     @Autowired
     private PublicationService publicationService;
 
-
     @Autowired
     private InventoryService inventoryService;
 
     @Autowired
     private JwtService jwtService;
-
 
     @PostMapping
     public ResponseEntity<PublicationResponseDTO> createPublication(@RequestBody PublicationRequestDTO dto,
@@ -56,12 +54,7 @@ public class PublicationController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<PublicationResponseDTO> getPublicationById(@PathVariable Long id,
-    @RequestHeader("Authorization") String token) {
-
-        String jwt = token.replace("Bearer ", "");
-        Long userIdFromToken = jwtService.extractUserId(jwt);
-        String roleFromToken = jwtService.extractUserRole(jwt);
+    public ResponseEntity<PublicationResponseDTO> getPublicationById(@PathVariable Long id) {
 
         Publication publication = publicationService.getPublicationEntityById(id);
         if (publication == null || publication.getProduct() == null) {
@@ -69,10 +62,6 @@ public class PublicationController {
         }
 
         Long productId = publication.getProduct().getProductId();
-        boolean isOwner = inventoryService.userOwnsProduct(productId, userIdFromToken);
-        if (!isOwner && !roleFromToken.equals("ADMIN")) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-        }
 
         PublicationResponseDTO dto = publicationService.getPublicationById(id);
         if (dto != null) {
@@ -89,7 +78,7 @@ public class PublicationController {
     @PutMapping("/{id}")
     public ResponseEntity<PublicationResponseDTO> updatePublication(@PathVariable Long id,
             @RequestBody PublicationRequestDTO dto,
-    @RequestHeader("Authorization") String token) {
+            @RequestHeader("Authorization") String token) {
 
         String jwt = token.replace("Bearer ", "");
         Long userIdFromToken = jwtService.extractUserId(jwt);
@@ -105,7 +94,6 @@ public class PublicationController {
         if (!isOwner && !roleFromToken.equals("ADMIN")) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
-
 
         PublicationResponseDTO updated = publicationService.updatePublication(id, dto);
         return ResponseEntity.ok(updated);
@@ -113,7 +101,7 @@ public class PublicationController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletePublication(@PathVariable Long id,
-    @RequestHeader("Authorization") String token) {
+            @RequestHeader("Authorization") String token) {
 
         String jwt = token.replace("Bearer ", "");
         Long userIdFromToken = jwtService.extractUserId(jwt);
@@ -129,7 +117,6 @@ public class PublicationController {
         if (!isOwner && !roleFromToken.equals("ADMIN")) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
-
 
         publicationService.deletePublication(id);
         return ResponseEntity.noContent().build();
