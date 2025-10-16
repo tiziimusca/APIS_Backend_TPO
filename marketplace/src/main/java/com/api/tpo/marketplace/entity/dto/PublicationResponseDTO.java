@@ -14,6 +14,7 @@ import lombok.Setter;
 public class PublicationResponseDTO {
     private Long publicationId;
     private String productName;
+    private String authorName;
     private double price;
     private boolean state;
     private int discount;

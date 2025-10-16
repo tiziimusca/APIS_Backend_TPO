@@ -33,4 +33,6 @@ public interface PublicationService {
     List<PublicationResponseDTO> getPublicationsByOwnerId(Long ownerId);
 
     Publication getPublicationEntityById(Long id);
+
+    Page<PublicationResponseDTO> getFilterPublications(List<String> publicationType, Double maxPrice, Boolean hasDiscount, Pageable pageable);
 }

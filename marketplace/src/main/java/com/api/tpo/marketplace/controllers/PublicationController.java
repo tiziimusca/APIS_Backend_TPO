@@ -2,9 +2,9 @@ package com.api.tpo.marketplace.controllers;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -154,4 +154,15 @@ public class PublicationController {
     public ResponseEntity<List<PublicationResponseDTO>> getPublicationsByOwnerId(@PathVariable Long ownerId) {
         return ResponseEntity.ok(publicationService.getPublicationsByOwnerId(ownerId));
     }
+
+    @GetMapping("/filters")
+    public ResponseEntity<Page<PublicationResponseDTO>> getFilterPublications(
+        @RequestParam(required = false) List<String> publicationType,
+        @RequestParam(required = false) Double maxPrice, 
+        @RequestParam(required = false) Boolean hasDiscount,
+        Pageable pageable) {
+    Page<PublicationResponseDTO> pageResult = publicationService.getFilterPublications(publicationType, maxPrice, hasDiscount, pageable);
+    return ResponseEntity.ok(pageResult);
+}
+    
 }

@@ -115,6 +115,7 @@ public class PublicationServiceImpl implements PublicationService {
         dto.setState(publication.isState());
         if (publication.getProduct() != null) {
             dto.setProductName(publication.getProduct().getProductName());
+            dto.setAuthorName(publication.getProduct().getAuthor().getName());
         }
         dto.setPrice(publication.getPrice());
         dto.setDiscount(publication.getDiscount());
@@ -174,6 +175,12 @@ public class PublicationServiceImpl implements PublicationService {
     
     public Publication getPublicationEntityById(Long id) {
         return publicationRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public Page<PublicationResponseDTO> getFilterPublications(List<String> publicationType, Double maxPrice, Boolean hasDiscount, Pageable pageable) {
+    Page<Publication> publicationPage = publicationRepository.findByFilters(publicationType, maxPrice, hasDiscount, pageable);
+    return publicationPage.map(this::mapToResponse);
     }
 
 }
