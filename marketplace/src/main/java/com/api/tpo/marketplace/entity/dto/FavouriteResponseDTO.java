@@ -13,4 +13,7 @@ public class FavouriteResponseDTO {
     private Long favouriteId;
     private String userName;
     private String publicationType;
+    private Long publicationId;
+    private double price;
+    
 }

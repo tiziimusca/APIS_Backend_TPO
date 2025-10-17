@@ -13,6 +13,7 @@ import com.api.tpo.marketplace.entity.dto.FavouriteRequestDTO;
 import com.api.tpo.marketplace.entity.dto.FavouriteResponseDTO;
 import com.api.tpo.marketplace.exceptions.ResourceNotFoundException;
 import com.api.tpo.marketplace.repository.FavouriteRepository;
+import com.api.tpo.marketplace.repository.ProductRepository;
 import com.api.tpo.marketplace.repository.PublicationRepository;
 import com.api.tpo.marketplace.repository.UserRepository;
 import com.api.tpo.marketplace.service.Interfaces.FavouriteService;
@@ -26,6 +27,7 @@ public class FavouriteServiceImpl implements FavouriteService {
     private final FavouriteRepository favouriteRepository;
     private final PublicationRepository publicationRepository;
     private final UserRepository userRepository;
+    private final ProductRepository productRepository;
 
     @Override
     public FavouriteResponseDTO createFavourite(FavouriteRequestDTO dto) {
@@ -68,6 +70,8 @@ public class FavouriteServiceImpl implements FavouriteService {
 
         if (favourite.getPublication() != null) {
             dto.setPublicationType(favourite.getPublication().getPublicationType());
+            dto.setPrice(favourite.getPublication().getPrice());
+            dto.setPublicationId(favourite.getPublication().getPublicationId());
         }
 
         if (favourite.getUser() != null) {
