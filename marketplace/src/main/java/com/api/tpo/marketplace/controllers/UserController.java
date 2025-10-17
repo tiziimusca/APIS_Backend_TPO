@@ -62,9 +62,9 @@ public class UserController {
         String jwt = token.replace("Bearer ", "");
         String roleFromToken = jwtService.extractUserRole(jwt);
 
-    if (!roleFromToken.equals("ADMIN")) {
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-    }
+        if (!roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
         Page<UserResponseDTO> dtos = userService.getAllUsers(pageable);
         return ResponseEntity.ok(dtos);
     }

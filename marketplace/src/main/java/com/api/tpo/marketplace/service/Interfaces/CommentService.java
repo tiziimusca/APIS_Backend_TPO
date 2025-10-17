@@ -21,4 +21,6 @@ public interface CommentService {
 
     Comment getCommentEntityById(Long id);
 
+    Page<CommentResponseDTO> getCommentsByUserId(Long userId, Pageable pageable);
+
 }
