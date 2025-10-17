@@ -22,6 +22,7 @@ import com.api.tpo.marketplace.entity.Comment;
 import com.api.tpo.marketplace.entity.dto.CommentRequestDTO;
 import com.api.tpo.marketplace.entity.dto.CommentResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.CommentService;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/comments")
@@ -86,5 +87,13 @@ public class CommentController {
 
         commentService.deleteComment(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<Page<CommentResponseDTO>> getCommentsByUserId(
+            @PathVariable Long userId,
+            Pageable pageable) {
+        Page<CommentResponseDTO> comments = commentService.getCommentsByUserId(userId, pageable);
+        return ResponseEntity.ok(comments);
     }
 }

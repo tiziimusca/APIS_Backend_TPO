@@ -111,6 +111,9 @@ public class AuthorServiceImpl implements AuthorService {
         dto.setSurname(author.getSurname());
         dto.setNationality(author.getNationality());
         dto.setBirthPlace(author.getBirthPlace());
+        dto.setBirthDate(author.getBirthDate());
+        dto.setDeathDate(author.getDeathDate());
+        dto.setBio(author.getBio());
 
         if (author.getProducts() != null) {
             List<String> productNames = author.getProducts().stream()

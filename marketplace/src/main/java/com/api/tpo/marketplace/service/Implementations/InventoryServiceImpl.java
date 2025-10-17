@@ -100,6 +100,7 @@ public class InventoryServiceImpl implements InventoryService {
         InventoryResponseDTO dto = new InventoryResponseDTO();
         dto.setInventoryId(inventory.getInventoryId());
         dto.setStock(inventory.getStock());
+        dto.setProductId(inventory.getProduct().getProductId().intValue());
 
         if (inventory.getUser() != null) {
             dto.setUserName(inventory.getUser().getName());
@@ -130,16 +131,12 @@ public class InventoryServiceImpl implements InventoryService {
                 .toList();
     }
 
-    
     public Inventory getInventoryEntityById(Long id) {
         return inventoryRepository.findById(id).orElse(null);
     }
 
-    
     public boolean userOwnsProduct(Long productId, Long userId) {
         return inventoryRepository.existsByProductProductIdAndUserUserId(productId, userId);
     }
-
-
 
 }

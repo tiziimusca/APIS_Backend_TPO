@@ -100,9 +100,16 @@ public class CommentServiceImpl implements CommentService {
         return dto;
     }
 
-    
     public Comment getCommentEntityById(Long id) {
         return commentRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public Page<CommentResponseDTO> getCommentsByUserId(Long userId, Pageable pageable) {
+        if (!userRepository.existsById(userId)) {
+            throw new ResourceNotFoundException("User not found with id " + userId);
+        }
+        return commentRepository.findByUser_UserId(userId, pageable).map(this::mapToResponse);
     }
 
 }

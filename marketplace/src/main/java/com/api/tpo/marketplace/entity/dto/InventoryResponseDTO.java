@@ -14,4 +14,5 @@ public class InventoryResponseDTO {
     private String userName;
     private String productName;
     private int stock;
+    private int productId;
 }
