@@ -112,7 +112,8 @@ public class SecurityConfig {
                                                 .requestMatchers(HttpMethod.POST, "/products/**")
                                                 .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
                                                 .requestMatchers(HttpMethod.PUT, "/products/**")
-                                                .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
+                                                .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name(),
+                                                                Role.CRITIC.name())
                                                 .requestMatchers(HttpMethod.DELETE, "/products/**")
                                                 .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
                                                 // PURCHASE

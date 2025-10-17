@@ -49,16 +49,11 @@ public class ProductController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ProductResponseDTO> getProductById(@PathVariable Long id,
-    @RequestHeader("Authorization") String token) {
+            @RequestHeader("Authorization") String token) {
 
         String jwt = token.replace("Bearer ", "");
         Long userIdFromToken = jwtService.extractUserId(jwt);
         String roleFromToken = jwtService.extractUserRole(jwt);
-
-        boolean isOwner = inventoryService.userOwnsProduct(id, userIdFromToken);
-        if (!isOwner && !roleFromToken.equals("ADMIN")) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-        }
 
         ProductResponseDTO dto = productService.getProductById(id);
         if (dto != null) {
@@ -75,14 +70,12 @@ public class ProductController {
     @PutMapping("/{id}")
     public ResponseEntity<ProductResponseDTO> updateProduct(@PathVariable Long id,
             @RequestBody ProductRequestDTO producto,
-    @RequestHeader("Authorization") String token) {
+            @RequestHeader("Authorization") String token) {
 
         String jwt = token.replace("Bearer ", "");
         Long userIdFromToken = jwtService.extractUserId(jwt);
         String roleFromToken = jwtService.extractUserRole(jwt);
-
-        boolean isOwner = inventoryService.userOwnsProduct(id, userIdFromToken);
-        if (!isOwner && !roleFromToken.equals("ADMIN")) {
+        if (!roleFromToken.equals("CRITIC") && !roleFromToken.equals("ADMIN")) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
         ProductResponseDTO updated = productService.updateProduct(id, producto);
@@ -94,14 +87,13 @@ public class ProductController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProduct(@PathVariable Long id,
-    @RequestHeader("Authorization") String token) {
+            @RequestHeader("Authorization") String token) {
 
         String jwt = token.replace("Bearer ", "");
         Long userIdFromToken = jwtService.extractUserId(jwt);
         String roleFromToken = jwtService.extractUserRole(jwt);
 
-        boolean isOwner = inventoryService.userOwnsProduct(id, userIdFromToken);
-        if (!isOwner && !roleFromToken.equals("ADMIN")) {
+        if (!roleFromToken.equals("ADMIN")) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
         productService.deleteProduct(id);

@@ -41,7 +41,7 @@ public class ProductServiceImpl implements ProductService {
         product.setAuthor(author);
         product.setCreationDate(dto.getCreationDate());
         product.setTechnic(dto.getTechnic());
-        product.setPictureState("pending");
+        product.setPictureState(dto.getPictureState());
         if (dto.getCreationDate() != null && dto.getCreationDate().isAfter(java.time.LocalDate.now())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Creation date cannot be in the future.");
         }
@@ -60,9 +60,9 @@ public class ProductServiceImpl implements ProductService {
         dto.setTechnic(product.getTechnic());
         dto.setPictureState(product.getPictureState());
         // Obtener las URLs de las imágenes asociadas
-        List<String> imageUrls = product.getImages() != null ?
-            product.getImages().stream().map(Image::getImageUrl).toList() :
-            imageRepository.findByProduct(product).stream().map(Image::getImageUrl).toList();
+        List<String> imageUrls = product.getImages() != null
+                ? product.getImages().stream().map(Image::getImageUrl).toList()
+                : imageRepository.findByProduct(product).stream().map(Image::getImageUrl).toList();
         dto.setImageUrls(imageUrls);
         return dto;
     }

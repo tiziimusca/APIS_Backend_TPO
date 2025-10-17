@@ -51,7 +51,7 @@ public class Product {
     private String technic;
 
     @Column(name = "pictureState", nullable = false, length = 100)
-    private String pictureState = "pending";
+    private String pictureState;
 
     @OneToMany(mappedBy = "product")
     private List<Inventory> inventories;

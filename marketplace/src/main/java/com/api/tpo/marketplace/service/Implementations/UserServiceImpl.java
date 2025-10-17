@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 
@@ -18,6 +19,7 @@ import com.api.tpo.marketplace.service.Interfaces.UserService;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public UserResponseDTO createUser(UserRequestDTO dto) {
@@ -72,7 +74,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDTO updateUser(Long id, UserRequestDTO dto) {
-
+        // Validate age only if birthDate provided
         if (dto.getBirthDate() != null) {
             java.time.LocalDate today = java.time.LocalDate.now();
             java.time.Period age = java.time.Period.between(dto.getBirthDate(), today);
@@ -84,14 +86,30 @@ public class UserServiceImpl implements UserService {
         }
 
         return userRepository.findById(id).map(existing -> {
-            existing.setName(dto.getName());
-            existing.setSurname(dto.getSurname());
-            existing.setProphilePhoto(dto.getProphilePhoto());
-            existing.setEmail(dto.getEmail());
-            existing.setPassword(dto.getPassword()); // encriptar
-            existing.setBirthDate(dto.getBirthDate());
-            existing.setRole(dto.getRole());
-            existing.setVerification(dto.getVerification());
+            // If email provided and changed, check uniqueness
+            if (dto.getEmail() != null && !dto.getEmail().equals(existing.getEmail())) {
+                if (userRepository.existsByEmail(dto.getEmail())) {
+                    throw new org.springframework.web.server.ResponseStatusException(
+                            org.springframework.http.HttpStatus.BAD_REQUEST,
+                            "Email is already registered.");
+                }
+            }
+            if (dto.getName() != null)
+                existing.setName(dto.getName());
+            if (dto.getSurname() != null)
+                existing.setSurname(dto.getSurname());
+            if (dto.getProphilePhoto() != null)
+                existing.setProphilePhoto(dto.getProphilePhoto());
+            if (dto.getEmail() != null)
+                existing.setEmail(dto.getEmail());
+            if (dto.getPassword() != null)
+                existing.setPassword(passwordEncoder.encode(dto.getPassword())); // TODO: encrypt
+            if (dto.getBirthDate() != null)
+                existing.setBirthDate(dto.getBirthDate());
+            if (dto.getRole() != null)
+                existing.setRole(dto.getRole());
+            if (dto.getVerification() != null)
+                existing.setVerification(dto.getVerification());
 
             User updated = userRepository.save(existing);
             return mapToResponse(updated);

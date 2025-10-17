@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.PatchMapping;
 
 @RestController
 @RequestMapping("/users")
@@ -74,6 +75,27 @@ public class UserController {
             @PathVariable Long id,
             @RequestBody UserRequestDTO dto,
             @RequestHeader("Authorization") String token) {
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        if (!userIdFromToken.equals(id) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        UserResponseDTO updated = userService.updateUser(id, dto);
+        if (updated != null) {
+            return ResponseEntity.ok(updated);
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> patchUser(
+            @PathVariable Long id,
+            @RequestBody UserRequestDTO dto,
+            @RequestHeader("Authorization") String token) {
+        // Reuse same auth rules and service logic as PUT; service handles partial updates
         String jwt = token.replace("Bearer ", "");
         Long userIdFromToken = jwtService.extractUserId(jwt);
         String roleFromToken = jwtService.extractUserRole(jwt);
