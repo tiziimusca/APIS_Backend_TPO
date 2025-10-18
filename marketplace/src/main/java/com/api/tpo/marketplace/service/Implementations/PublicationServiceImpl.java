@@ -115,12 +115,19 @@ public class PublicationServiceImpl implements PublicationService {
         dto.setState(publication.isState());
         if (publication.getProduct() != null) {
             dto.setProductName(publication.getProduct().getProductName());
-            dto.setAuthorName(publication.getProduct().getAuthor().getName());
+            dto.setAuthorName(publication.getProduct().getAuthor().getName() + " "
+                    + publication.getProduct().getAuthor().getSurname());
         }
         dto.setPrice(publication.getPrice());
         dto.setDiscount(publication.getDiscount());
         dto.setPublicationDate(publication.getPublicationDate());
         dto.setPublicationType(publication.getPublicationType());
+        if (publication.getProduct() != null && publication.getProduct().getImages() != null
+                && !publication.getProduct().getImages().isEmpty()) {
+            dto.setProductPicture(publication.getProduct().getImages().get(0).getImageUrl());
+        } else {
+            dto.setProductPicture(null);
+        }
 
         return dto;
     }
@@ -172,15 +179,16 @@ public class PublicationServiceImpl implements PublicationService {
                 .toList();
     }
 
-    
     public Publication getPublicationEntityById(Long id) {
         return publicationRepository.findById(id).orElse(null);
     }
 
     @Override
-    public Page<PublicationResponseDTO> getFilterPublications(List<String> publicationType, Double maxPrice, Boolean hasDiscount, Pageable pageable) {
-    Page<Publication> publicationPage = publicationRepository.findByFilters(publicationType, maxPrice, hasDiscount, pageable);
-    return publicationPage.map(this::mapToResponse);
+    public Page<PublicationResponseDTO> getFilterPublications(List<String> publicationType, Double maxPrice,
+            Boolean hasDiscount, Pageable pageable) {
+        Page<Publication> publicationPage = publicationRepository.findByFilters(publicationType, maxPrice, hasDiscount,
+                pageable);
+        return publicationPage.map(this::mapToResponse);
     }
 
 }

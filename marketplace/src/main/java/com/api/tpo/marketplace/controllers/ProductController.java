@@ -51,12 +51,7 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductResponseDTO> getProductById(@PathVariable Long id,
-            @RequestHeader("Authorization") String token) {
-
-        String jwt = token.replace("Bearer ", "");
-        Long userIdFromToken = jwtService.extractUserId(jwt);
-        String roleFromToken = jwtService.extractUserRole(jwt);
+    public ResponseEntity<ProductResponseDTO> getProductById(@PathVariable Long id) {
 
         ProductResponseDTO dto = productService.getProductById(id);
         if (dto != null) {

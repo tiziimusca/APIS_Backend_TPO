@@ -20,4 +20,5 @@ public class PublicationResponseDTO {
     private int discount;
     private LocalDate publicationDate;
     private String publicationType;
+    private String productPicture;
 }

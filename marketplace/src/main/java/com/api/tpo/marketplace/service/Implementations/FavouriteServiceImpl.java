@@ -72,6 +72,16 @@ public class FavouriteServiceImpl implements FavouriteService {
             dto.setPublicationType(favourite.getPublication().getPublicationType());
             dto.setPrice(favourite.getPublication().getPrice());
             dto.setPublicationId(favourite.getPublication().getPublicationId());
+            dto.setAuthorName(favourite.getPublication().getProduct().getAuthor().getName() + " "
+                    + favourite.getPublication().getProduct().getAuthor().getSurname());
+            dto.setProductName(favourite.getPublication().getProduct().getProductName());
+            if (favourite.getPublication().getProduct().getImages() != null
+                    && !favourite.getPublication().getProduct().getImages().isEmpty()) {
+                dto.setPublicationPicture(favourite.getPublication().getProduct().getImages().get(0).getImageUrl());
+            } else {
+                dto.setPublicationPicture(null);
+            }
+
         }
 
         if (favourite.getUser() != null) {
@@ -87,7 +97,6 @@ public class FavouriteServiceImpl implements FavouriteService {
                 .toList();
     }
 
-    
     public Favourite getFavouriteEntityById(Long id) {
         return favouriteRepository.findById(id).orElse(null);
     }

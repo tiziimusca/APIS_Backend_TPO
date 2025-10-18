@@ -15,5 +15,8 @@ public class FavouriteResponseDTO {
     private String publicationType;
     private Long publicationId;
     private double price;
-    
+    private String publicationPicture;
+    private String productName;
+    private String authorName;
+
 }

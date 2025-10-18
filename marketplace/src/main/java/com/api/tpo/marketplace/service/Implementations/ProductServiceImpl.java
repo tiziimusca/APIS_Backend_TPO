@@ -55,7 +55,7 @@ public class ProductServiceImpl implements ProductService {
         dto.setProductName(product.getProductName());
         dto.setDescription(product.getDescription());
         dto.setCathegory(product.getCathegory());
-        dto.setAuthorName(product.getAuthor().getName());
+        dto.setAuthorName(product.getAuthor().getName() + " " + product.getAuthor().getSurname());
         dto.setCreationDate(product.getCreationDate());
         dto.setTechnic(product.getTechnic());
         dto.setPictureState(product.getPictureState());
