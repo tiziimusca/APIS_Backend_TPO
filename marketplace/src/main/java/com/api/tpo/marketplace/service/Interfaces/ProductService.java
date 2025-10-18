@@ -35,4 +35,6 @@ public interface ProductService {
     List<ProductResponseDTO> getProductsByCreationDateBetween(LocalDate startDate, LocalDate endDate);
 
     List<ProductResponseDTO> getProductsByPictureState(String pictureState);
+
+    ProductResponseDTO patchProduct(Long id, ProductRequestDTO dto);
 }

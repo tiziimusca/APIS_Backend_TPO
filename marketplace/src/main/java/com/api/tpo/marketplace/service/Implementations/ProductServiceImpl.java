@@ -170,4 +170,36 @@ public class ProductServiceImpl implements ProductService {
                 .toList();
     }
 
+    public ProductResponseDTO patchProduct(Long id, ProductRequestDTO dto) {
+        return productRepository.findById(id).map(existingProduct -> {
+            if (dto.getProductName() != null) {
+                existingProduct.setProductName(dto.getProductName());
+            }
+            if (dto.getDescription() != null) {
+                existingProduct.setDescription(dto.getDescription());
+            }
+            if (dto.getCathegory() != null) {
+                existingProduct.setCathegory(dto.getCathegory());
+            }
+            if (dto.getAuthorId() != null) {
+                Author author = authorRepository.findById(dto.getAuthorId()).orElseThrow(
+                        () -> new ResourceNotFoundException("Author not found with id " + dto.getAuthorId()));
+                existingProduct.setAuthor(author);
+            }
+            if (dto.getCreationDate() != null) {
+                if (dto.getCreationDate().isAfter(java.time.LocalDate.now())) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Creation date cannot be in the future.");
+                }
+                existingProduct.setCreationDate(dto.getCreationDate());
+            }
+            if (dto.getTechnic() != null) {
+                existingProduct.setTechnic(dto.getTechnic());
+            }
+            if (dto.getPictureState() != null) {
+                existingProduct.setPictureState(dto.getPictureState());
+            }
+            Product updated = productRepository.save(existingProduct);
+            return mapToResponse(updated);
+        }).orElse(null);
+    }
 }

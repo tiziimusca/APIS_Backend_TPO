@@ -42,7 +42,7 @@ public class PurchaseDetailsControllers {
 
     @GetMapping("{id}")
     public ResponseEntity<PurchaseDetailResponseDTO> getPurchaseDetail(@PathVariable Long id,
-        @RequestHeader("Authorization") String token) {
+            @RequestHeader("Authorization") String token) {
 
         String jwt = token.replace("Bearer ", "");
         Long userIdFromToken = jwtService.extractUserId(jwt);
@@ -54,10 +54,10 @@ public class PurchaseDetailsControllers {
         }
 
         Long userId = purchaseDetailEnt.getPurchase().getBuyer().getUserId();
-        if (userId!=userIdFromToken && !roleFromToken.equals("ADMIN")) {
+        if (userId != userIdFromToken && !roleFromToken.equals("ADMIN")) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
-        
+
         PurchaseDetailResponseDTO purchaseDetail = purchaseDetailsService.getPurchaseDetailById(id);
         if (purchaseDetail != null) {
             return ResponseEntity.ok(purchaseDetail);
@@ -85,10 +85,10 @@ public class PurchaseDetailsControllers {
         }
 
         Long userId = purchaseDetailEnt.getPurchase().getBuyer().getUserId();
-        if (userId!=userIdFromToken && !roleFromToken.equals("ADMIN")) {
+        if (userId != userIdFromToken && !roleFromToken.equals("ADMIN")) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
-        
+
         PurchaseDetailResponseDTO updated = purchaseDetailsService.updatePurchaseDetail(id, purchaseDetail);
         if (updated != null) {
             return ResponseEntity.ok(updated);
@@ -98,7 +98,7 @@ public class PurchaseDetailsControllers {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletePurchaseDetail(@PathVariable Long id,
-        @RequestHeader("Authorization") String token) {
+            @RequestHeader("Authorization") String token) {
 
         String jwt = token.replace("Bearer ", "");
         Long userIdFromToken = jwtService.extractUserId(jwt);
@@ -110,11 +110,26 @@ public class PurchaseDetailsControllers {
         }
 
         Long userId = purchaseDetailEnt.getPurchase().getBuyer().getUserId();
-        if (userId!=userIdFromToken && !roleFromToken.equals("ADMIN")) {
+        if (userId != userIdFromToken && !roleFromToken.equals("ADMIN")) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
-        
+
         purchaseDetailsService.deletePurchaseDetail(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<Page<PurchaseDetailResponseDTO>> getPurchaseDetailsByUserId(
+            @RequestHeader("Authorization") String token,
+            @PathVariable Long userId,
+            Pageable pageable) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        Page<PurchaseDetailResponseDTO> dtos = purchaseDetailsService.getPurchaseDetailsByUserId(userIdFromToken,
+                pageable);
+        return ResponseEntity.ok(dtos);
     }
 }

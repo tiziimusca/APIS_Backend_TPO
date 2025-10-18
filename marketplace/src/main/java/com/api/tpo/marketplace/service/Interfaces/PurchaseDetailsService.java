@@ -20,4 +20,6 @@ public interface PurchaseDetailsService {
     void deletePurchaseDetail(Long id);
 
     PurchaseDetail getPurchaseDetailEntityById(Long id);
+
+    Page<PurchaseDetailResponseDTO> getPurchaseDetailsByUserId(Long userId, Pageable pageable);
 }

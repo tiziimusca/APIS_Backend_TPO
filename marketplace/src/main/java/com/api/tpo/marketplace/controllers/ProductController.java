@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -22,6 +23,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.api.tpo.marketplace.controllers.config.JwtService;
 import com.api.tpo.marketplace.entity.dto.ProductRequestDTO;
 import com.api.tpo.marketplace.entity.dto.ProductResponseDTO;
+import com.api.tpo.marketplace.entity.dto.UserRequestDTO;
+import com.api.tpo.marketplace.entity.dto.UserResponseDTO;
 import com.api.tpo.marketplace.service.Interfaces.InventoryService;
 import com.api.tpo.marketplace.service.Interfaces.ProductService;
 
@@ -147,4 +150,16 @@ public class ProductController {
         return ResponseEntity.ok(products);
     }
 
+    @PatchMapping("/{id}")
+    public ResponseEntity<ProductResponseDTO> patchProduct(
+            @PathVariable Long id,
+            @RequestBody ProductRequestDTO dto,
+            @RequestHeader("Authorization") String token) {
+
+        ProductResponseDTO patched = productService.patchProduct(id, dto);
+        if (patched != null) {
+            return ResponseEntity.ok(patched);
+        }
+        return ResponseEntity.notFound().build();
+    }
 }

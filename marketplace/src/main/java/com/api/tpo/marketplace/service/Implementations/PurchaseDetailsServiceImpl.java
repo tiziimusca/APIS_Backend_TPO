@@ -95,10 +95,21 @@ public class PurchaseDetailsServiceImpl implements PurchaseDetailsService {
         dto.setPublicationType(purchaseDetail.getPublication().getPublicationType());
         dto.setAmount(purchaseDetail.getAmount());
         dto.setUnitPrice(purchaseDetail.getUnitPrice());
+        dto.setTotalPrice(purchaseDetail.getUnitPrice() * purchaseDetail.getAmount());
+
+        dto.setProductName(purchaseDetail.getPublication().getProduct().getProductName());
+        dto.setProductDescription(purchaseDetail.getPublication().getProduct().getDescription());
+        dto.setPaidWith(purchaseDetail.getPurchase().getPaymentMethod());
+        dto.setPurchaseDate(purchaseDetail.getPurchase().getDate());
         return dto;
     }
 
     public PurchaseDetail getPurchaseDetailEntityById(Long id) {
         return purchaseDetailsRepository.findById(id).orElse(null);
+    }
+
+    public Page<PurchaseDetailResponseDTO> getPurchaseDetailsByUserId(Long userId, Pageable pageable) {
+        return purchaseDetailsRepository.findByPurchase_Buyer_UserId(userId, pageable)
+                .map(this::MapToResponse);
     }
 }
