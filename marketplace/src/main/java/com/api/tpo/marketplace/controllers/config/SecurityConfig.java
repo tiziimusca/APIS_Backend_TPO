@@ -76,12 +76,12 @@ public class SecurityConfig {
                                                 .hasAnyAuthority(Role.USER.name(), Role.ADMIN.name())
                                                 // COMMENTS
                                                 .requestMatchers(HttpMethod.GET, "/comments/**").permitAll()
-                                                .requestMatchers(HttpMethod.POST, "/comments/**")
-                                                .hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
-                                                .requestMatchers(HttpMethod.PUT, "/comments/**")
-                                                .hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
-                                                .requestMatchers(HttpMethod.DELETE, "/comments/**")
-                                                .hasAnyAuthority(Role.ADMIN.name())
+                                                //.requestMatchers(HttpMethod.POST, "/comments/**")
+                                                //.hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
+                                                //.requestMatchers(HttpMethod.PUT, "/comments/**")
+                                                //.hasAnyAuthority(Role.CRITIC.name(), Role.ADMIN.name())
+                                                //.requestMatchers(HttpMethod.DELETE, "/comments/**")
+                                                //.hasAnyAuthority(Role.ADMIN.name())
                                                 // AUTHORS
                                                 .requestMatchers(HttpMethod.GET, "/authors/**").permitAll()
                                                 .requestMatchers(HttpMethod.POST, "/authors/**")

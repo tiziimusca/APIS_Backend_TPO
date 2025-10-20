@@ -22,6 +22,8 @@ import com.api.tpo.marketplace.controllers.config.JwtService;
 import com.api.tpo.marketplace.entity.Publication;
 import com.api.tpo.marketplace.entity.dto.PublicationRequestDTO;
 import com.api.tpo.marketplace.entity.dto.PublicationResponseDTO;
+import com.api.tpo.marketplace.service.Interfaces.CommentService;
+import com.api.tpo.marketplace.service.Interfaces.FavouriteService;
 import com.api.tpo.marketplace.service.Interfaces.InventoryService;
 import com.api.tpo.marketplace.service.Interfaces.PublicationService;
 
@@ -34,6 +36,12 @@ public class PublicationController {
 
     @Autowired
     private InventoryService inventoryService;
+
+    @Autowired
+    private FavouriteService favouriteService;
+
+    @Autowired
+    private CommentService commentService;
 
     @Autowired
     private JwtService jwtService;
@@ -118,6 +126,11 @@ public class PublicationController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
+        
+        favouriteService.deleteFavouritesByPublicationId(id);
+
+        commentService.deleteCommentsByPublicationId(id);
+
         publicationService.deletePublication(id);
         return ResponseEntity.noContent().build();
     }
@@ -164,5 +177,7 @@ public class PublicationController {
     Page<PublicationResponseDTO> pageResult = publicationService.getFilterPublications(publicationType, maxPrice, hasDiscount, pageable);
     return ResponseEntity.ok(pageResult);
 }
+
+
     
 }

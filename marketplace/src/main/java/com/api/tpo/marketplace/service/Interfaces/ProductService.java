@@ -37,4 +37,6 @@ public interface ProductService {
     List<ProductResponseDTO> getProductsByPictureState(String pictureState);
 
     ProductResponseDTO patchProduct(Long id, ProductRequestDTO dto);
+
+    List<ProductResponseDTO> getProductsByOwnerId(Long ownerId);
 }

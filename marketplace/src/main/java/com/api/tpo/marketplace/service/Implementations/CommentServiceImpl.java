@@ -1,5 +1,7 @@
 package com.api.tpo.marketplace.service.Implementations;
 
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -94,7 +96,9 @@ public class CommentServiceImpl implements CommentService {
         }
 
         if (comment.getUser() != null) {
+            dto.setUserId(comment.getUser().getUserId());
             dto.setUserName(comment.getUser().getName() + " " + comment.getUser().getSurname());
+            dto.setUserRole(comment.getUser().getRole());
         }
 
         return dto;
@@ -112,4 +116,14 @@ public class CommentServiceImpl implements CommentService {
         return commentRepository.findByUser_UserId(userId, pageable).map(this::mapToResponse);
     }
 
+    public List<CommentResponseDTO> getCommentsByPublicationId(Long publicationId) {
+        List<Comment> comments = commentRepository.findByPublication_PublicationId(publicationId);
+        return comments.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    public void deleteCommentsByPublicationId(Long publicationId) {
+        commentRepository.deleteByPublication_PublicationId(publicationId);
+    }
 }

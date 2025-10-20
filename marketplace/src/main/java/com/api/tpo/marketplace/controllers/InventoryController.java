@@ -156,4 +156,25 @@ public class InventoryController {
         return ResponseEntity.notFound().build();
     }
 
+    @GetMapping("/user/{userId}/product/{productId}")
+    public ResponseEntity<InventoryResponseDTO> getInventoryByUserIdAndProductId(
+            @PathVariable Long userId,
+            @PathVariable Long productId,
+            @RequestHeader("Authorization") String token) {
+
+        String jwt = token.replace("Bearer ", "");
+        Long userIdFromToken = jwtService.extractUserId(jwt);
+        String roleFromToken = jwtService.extractUserRole(jwt);
+
+        if (!userId.equals(userIdFromToken) && !roleFromToken.equals("ADMIN")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        InventoryResponseDTO dto = inventoryService.getInventoryByUserIdAndProductId(userId, productId);
+        if (dto != null) {
+            return ResponseEntity.ok(dto);
+        }
+        return ResponseEntity.notFound().build();
+    }
+
 }

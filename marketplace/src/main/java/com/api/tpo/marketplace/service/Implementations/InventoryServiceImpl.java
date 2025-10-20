@@ -139,4 +139,11 @@ public class InventoryServiceImpl implements InventoryService {
         return inventoryRepository.existsByProductProductIdAndUserUserId(productId, userId);
     }
 
+    @Override
+    public InventoryResponseDTO getInventoryByUserIdAndProductId(Long userId, Long productId) {
+        return inventoryRepository.findByProductProductIdAndUserUserId(productId, userId)
+                .map(this::mapToResponse)
+                .orElse(null);
+    }
+
 }

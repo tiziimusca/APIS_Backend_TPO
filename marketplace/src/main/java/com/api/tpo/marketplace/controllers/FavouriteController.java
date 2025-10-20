@@ -95,9 +95,13 @@ public class FavouriteController {
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<FavouriteResponseDTO>> getFavouritesByUserId(@PathVariable Long userId) {
         List<FavouriteResponseDTO> favourites = favouriteService.getFavouritesByUserId(userId);
-        if (favourites != null && !favourites.isEmpty()) {
-            return ResponseEntity.ok(favourites);
-        }
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(favourites); // siempre devuelve 200 OK, incluso si está vacío
     }
+
+    @DeleteMapping("/publication/{publicationId}")
+    public ResponseEntity<Void> deleteFavouritesByPublicationId(@PathVariable Long publicationId) {
+        favouriteService.deleteFavouritesByPublicationId(publicationId);
+        return ResponseEntity.noContent().build();
+    }
+
 }

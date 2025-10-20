@@ -18,6 +18,7 @@ import com.api.tpo.marketplace.repository.PublicationRepository;
 import com.api.tpo.marketplace.repository.UserRepository;
 import com.api.tpo.marketplace.service.Interfaces.FavouriteService;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -100,5 +101,11 @@ public class FavouriteServiceImpl implements FavouriteService {
     public Favourite getFavouriteEntityById(Long id) {
         return favouriteRepository.findById(id).orElse(null);
     }
+
+    @Transactional
+    public void deleteFavouritesByPublicationId(Long publicationId) {
+        favouriteRepository.deleteByPublication_PublicationId(publicationId);
+    }
+
 
 }

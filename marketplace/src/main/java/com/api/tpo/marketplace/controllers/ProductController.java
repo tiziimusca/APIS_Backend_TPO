@@ -157,4 +157,10 @@ public class ProductController {
         }
         return ResponseEntity.notFound().build();
     }
+
+    @GetMapping("/owner/{ownerId}")
+    public ResponseEntity<List<ProductResponseDTO>> getProductsByOwnerId(@PathVariable Long ownerId) {
+        List<ProductResponseDTO> products = productService.getProductsByOwnerId(ownerId);
+        return ResponseEntity.ok(products);
+    }
 }

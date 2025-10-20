@@ -38,4 +38,16 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
    List<Product> findByPictureState(String pictureState);
 
+   @Query("""
+      SELECT p FROM Product p
+      WHERE p.id IN (
+         SELECT inv.product.id FROM Inventory inv
+         WHERE inv.user.id = :ownerId
+      )
+      """)
+   List<Product> findByOwnerId(@Param("ownerId") Long ownerId);
+
+
+   
+
 }

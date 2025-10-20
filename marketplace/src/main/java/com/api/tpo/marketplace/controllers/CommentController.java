@@ -96,4 +96,17 @@ public class CommentController {
         Page<CommentResponseDTO> comments = commentService.getCommentsByUserId(userId, pageable);
         return ResponseEntity.ok(comments);
     }
+
+    @GetMapping("/publication/{publicationId}")
+    public ResponseEntity<List<CommentResponseDTO>> getCommentsByPublicationId(@PathVariable Long publicationId) {
+        List<CommentResponseDTO> comments = commentService.getCommentsByPublicationId(publicationId);
+        return ResponseEntity.ok(comments);
+    }
+
+    @DeleteMapping("/publication/{publicationId}")
+    public ResponseEntity<Void> deleteCommentsByPublicationId(@PathVariable Long publicationId) {
+        commentService.deleteCommentsByPublicationId(publicationId);
+        return ResponseEntity.noContent().build();
+    }
+
 }

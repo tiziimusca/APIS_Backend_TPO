@@ -21,4 +21,6 @@ public interface FavouriteService {
     List<FavouriteResponseDTO> getFavouritesByUserId(Long userId);
 
     Favourite getFavouriteEntityById(Long id);
+
+    void deleteFavouritesByPublicationId(Long publicationId);
 }

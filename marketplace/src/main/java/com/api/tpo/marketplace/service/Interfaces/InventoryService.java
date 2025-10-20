@@ -30,4 +30,7 @@ public interface InventoryService {
     Inventory getInventoryEntityById(Long id);
 
     boolean userOwnsProduct(Long productId, Long userId);
+
+    // nuevo: obtener Inventory por userId y productId
+    InventoryResponseDTO getInventoryByUserIdAndProductId(Long userId, Long productId);
 }

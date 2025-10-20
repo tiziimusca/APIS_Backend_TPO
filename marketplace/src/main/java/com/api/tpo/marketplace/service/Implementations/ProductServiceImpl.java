@@ -202,4 +202,13 @@ public class ProductServiceImpl implements ProductService {
             return mapToResponse(updated);
         }).orElse(null);
     }
+
+    @Override
+    public List<ProductResponseDTO> getProductsByOwnerId(Long ownerId) {
+        List<Product> products = productRepository.findByOwnerId(ownerId);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+    
 }
